@@ -82,7 +82,16 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 /* ---------- Hero Natal ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate;background:var(--red-d)}
 .hero-bg{position:absolute;inset:0;z-index:-2}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%;transform:scale(1.08);animation:kb 18s ease-out forwards}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;transform:scale(1.08);opacity:0;transition:opacity 1.1s ease}
+.hero-bg img.on{opacity:1;animation:kb 9s ease-out forwards}
+.hero-bg img:only-child{opacity:1;animation:kb 18s ease-out forwards}
+.hero-txt{transition:opacity .45s ease,transform .45s ease}
+.hero-txt.fade{opacity:0;transform:translateY(12px)}
+.hero-dots{display:flex;gap:8px;margin-top:26px}
+.hero-dots button{width:34px;height:4px;border-radius:4px;background:rgba(255,255,255,.35);overflow:hidden;position:relative;padding:0}
+.hero-dots button.on::after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:left;animation:dotfill var(--dur,7s) linear forwards}
+.hero-dots button:hover{background:rgba(255,255,255,.6)}
+@keyframes dotfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes kb{to{transform:scale(1)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
   linear-gradient(180deg,rgba(60,6,12,.55) 0%,rgba(60,6,12,.05) 30%,rgba(60,6,12,.35) 55%,rgba(52,5,11,.94) 100%),
@@ -477,24 +486,27 @@ h1 em,h2 em,h3 em,.h2 em,.hero h1 em{font-family:var(--accent);font-style:italic
 
 <!-- ===== Capa: Coleção de Natal ===== -->
 <section class="hero" id="inicio" style="padding:0">
-  <div class="hero-bg"><img src="assets/img/natal-banner.jpg" alt="Peças natalinas impressas em 3D: Papai Noel, bonecos de neve, pinguins, árvores e presépios"></div>
+  <div class="hero-bg" id="heroBg"><img src="assets/img/natal-banner.jpg" alt="Peças natalinas impressas em 3D: Papai Noel, bonecos de neve, pinguins, árvores e presépios"></div>
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="wrap hero-content">
-    <span class="badge"><i></i>Encomendas abertas</span>
-    <h1><em>Coleção</em>Natal 2026</h1>
-    <p class="lead">Papai Noel, pinguim, boneco de neve e presépio com textura de tricô, além de peças decorativas para a sua mesa de Natal. Tudo impresso em 3D pela BWI.</p>
+    <div class="hero-txt" id="heroTxt">
+    <span class="badge"><i></i><span id="bnChamada">Encomendas abertas</span></span>
+    <h1><em id="bnDestaque">Coleção</em><span id="bnTitulo">Natal 2026</span></h1>
+    <p class="lead" id="bnTexto">Papai Noel, pinguim, boneco de neve e presépio com textura de tricô, além de peças decorativas para a sua mesa de Natal. Tudo impresso em 3D pela BWI.</p>
     <div class="hero-cta">
-      <a href="#catalogo" class="btn btn-gold" data-goto="natal">Ver catálogo de Natal
+      <a href="#catalogo" class="btn btn-gold" id="bnBotao" data-goto="natal"><span id="bnBotaoTxt">Ver catálogo de Natal</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-glass wa-link" data-msg="Olá, BWI! Vi a Coleção de Natal 2026 e quero fazer uma encomenda.">
         <svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg> Encomendar agora</a>
     </div>
+    </div>
+    <div class="hero-dots" id="heroDots" aria-label="Escolher banner"></div>
   </div>
   <div class="scroll-hint">Role</div>
 </section>
 
 <div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
+  <div class="marquee-track" id="bnFaixa">
     <span>Coleção Natal 2026</span><span>Textura de tricô</span><span>Lembrancinhas para a família</span><span>Decoração natalina</span><span>Sensoriais e fidgets</span><span>Peça pelo WhatsApp</span>
     <span>Coleção Natal 2026</span><span>Textura de tricô</span><span>Lembrancinhas para a família</span><span>Decoração natalina</span><span>Sensoriais e fidgets</span><span>Peça pelo WhatsApp</span>
   </div>
@@ -706,141 +718,23 @@ const MINI_PROMO = 18; // preço de cada miniatura a partir de 3 unidades
 const IMGBB_KEY = "b609039ba795022d6797845c14f6d05e"; // chave da API do imgbb (fotos do orçamento)
 const IMG = "assets/img/";
 
-const CATALOGOS = {
-  natal: {
-    titulo: 'Coleção de <em>Natal</em>',
-    intro: '<div class="promo-txt"><small>Promoção • Miniaturas com textura de tricô</small><div class="promo-prices"><div><b>R$ 20</b><span>cada unidade</span></div><i></i><div><b class="g">R$ 18</b><span>cada, levando 3 ou mais</span></div></div><p><span class="gift">🎁</span><span>Na compra de <strong>5 miniaturas</strong>, ganhe uma bandeja. O desconto entra sozinho no seu pedido.</span></p></div><button class="promo-img" id="promoZoom" aria-label="Ver cartaz da Coleção de Natal"><img src="assets/img/n-colecao-trico-promo.jpg" alt="Cartaz da Coleção de Natal"><span>Ver cartaz</span></button>',
-    nota: 'Valores por unidade. Peças “consulte o valor” variam conforme tamanho e cores. Fale com a gente.',
-    grupos: ["Todos","Miniaturas tricô","Decoração natalina"],
-    itens: [
-      {id:"n04",nome:"Papai Noel",grupo:"Miniaturas tricô",desc:"Miniatura com textura de tricô",price:20,mini:true,img:"n4-papai-noel.jpg",flag:"Mais pedido"},
-      {id:"n01",nome:"Pinguim de Natal",grupo:"Miniaturas tricô",desc:"Miniatura com textura de tricô",price:20,mini:true,img:"n4-pinguim.jpg",flag:"Mais pedido"},
-      {id:"n02",nome:"Boneco de Neve",grupo:"Miniaturas tricô",desc:"Miniatura com gorro e cachecol",price:20,mini:true,img:"n4-boneco-neve.jpg"},
-      {id:"n24",nome:"Cachorrinho de Natal",grupo:"Miniaturas tricô",desc:"Miniatura com gorro de Natal",price:20,mini:true,img:"n4-cachorrinho.jpg",flag:"Novidade"},
-      {id:"n25",nome:"Gatinho de Natal",grupo:"Miniaturas tricô",desc:"Miniatura com gorro de Natal",price:20,mini:true,img:"n4-gatinho.jpg",flag:"Novidade"},
-      {id:"n05",nome:"Ursinho de Natal",grupo:"Miniaturas tricô",desc:"Miniatura com gorro de Natal",price:20,mini:true,img:"n4-ursinho.jpg"},
-      {id:"n06",nome:"Biscoito de Natal",grupo:"Miniaturas tricô",desc:"Miniatura com textura de tricô",price:20,mini:true,img:"n4-biscoito.jpg"},
-      {id:"n26",nome:"Rena de Natal",grupo:"Miniaturas tricô",desc:"Miniatura com textura de tricô",price:20,mini:true,img:"n4-rena.jpg",flag:"Novidade"},
-      {id:"n03",nome:"Árvore de Natal",grupo:"Miniaturas tricô",desc:"Miniatura com textura de tricô",price:20,mini:true,img:"n4-arvore.jpg"},
-      {id:"n07",nome:"Jesus",grupo:"Decoração natalina",desc:"Textura de tricô",price:null,img:"n-jesus.jpg"},
-      {id:"n08",nome:"Presépio",grupo:"Decoração natalina",desc:"Textura de tricô",price:null,img:"n-presepio.jpg"},
-      {id:"n27",nome:"Presépio com estrela",grupo:"Decoração natalina",desc:"Sagrada Família sob arco com estrela • acabamento granito",price:59.9,img:"n3-presepio-estrela.jpg",flag:"Novidade"},
-      {id:"n30",nome:"Presépio luminária",grupo:"Decoração natalina",desc:"Gruta vazada com espaço para vela",price:64.9,img:"n3-presepio-luminaria.jpg",flag:"Novidade"},
-      {id:"n28",nome:"Árvore de Natal com estrela",grupo:"Decoração natalina",desc:"Folhas em camadas, verde acetinado",price:34.9,img:"n3-arvore-folhas.jpg",flag:"Novidade"},
-      {id:"n09",nome:"Enfeite Feliz Natal",grupo:"Decoração natalina",desc:"Letreiro de mesa com floco de neve",price:39.9,img:"n-feliz-natal.jpg"},
-      {id:"n29",nome:"Letreiro Feliz Natal",grupo:"Decoração natalina",desc:"Duas peças com flocos de neve em relevo",price:34.9,img:"n3-feliz-natal-letreiro.jpg"},
-      {id:"n10",nome:"Calendário do Advento",grupo:"Decoração natalina",desc:"Contagem regressiva até o Natal",price:null,img:"n-calendario-advento.jpg",flag:"Novidade"},
-      {id:"n11",nome:"Árvores decorativas",grupo:"Decoração natalina",desc:"Par de árvores com estrela",price:null,img:"n-arvores-decorativas.jpg"},
-      {id:"n12",nome:"Renas decorativas",grupo:"Decoração natalina",desc:"Trio de renas texturizadas",price:null,img:"n-renas-decorativas.jpg"},
-      {id:"n13",nome:"Bandeja vila natalina",grupo:"Decoração natalina",desc:"Bandeja com vilarejo em relevo",price:null,img:"n-bandeja-vila.jpg"},
-      {id:"n14",nome:"Porta-copos floco de neve",grupo:"Decoração natalina",desc:"Conjunto com suporte",price:null,img:"n-porta-copos.jpg"},
-      {id:"n15",nome:"Diorama floresta natalina",grupo:"Decoração natalina",desc:"Cervo, raposa e coelho na floresta",price:null,img:"n-diorama-floresta.jpg"},
-      {id:"n16",nome:"Caixa de presente",grupo:"Decoração natalina",desc:"Caixa com textura de tricô e laço",price:null,img:"n-caixa-presente.jpg"},
-      {id:"n17",nome:"Presentes decorativos",grupo:"Decoração natalina",desc:"Par de presentes vazados",price:null,img:"n-presentes-decorativos.jpg"},
-      {id:"n18",nome:"Boneco de neve sentado",grupo:"Decoração natalina",desc:"Articulado, para sentar na prateleira",price:null,img:"n-boneco-neve-sentado.jpg"},
-      {id:"n19",nome:"Globo vila natalina",grupo:"Decoração natalina",desc:"Globo com vilarejo iluminado",price:null,img:"n-globo-vila.jpg",flag:"Novidade"},
-      {id:"n20",nome:"Árvores natalinas coloridas",grupo:"Decoração natalina",desc:"Trio de árvores com base",price:null,img:"n-arvores-coloridas.jpg"},
-      {id:"n21",nome:"Renas brancas",grupo:"Decoração natalina",desc:"Trio de renas",price:null,img:"n-renas-brancas.jpg"},
-      {id:"n22",nome:"Ho Ho Ho • modelo 1",grupo:"Decoração natalina",desc:"Letreiro com Papai Noel, boneco e rena",price:null,img:"n-hohoho-1.jpg"},
-      {id:"n23",nome:"Ho Ho Ho • modelo 2",grupo:"Decoração natalina",desc:"Letreiro com bola, boneco e elfo",price:null,img:"n-hohoho-2.jpg"}
-    ]
-  },
-  presentes: {
-    titulo: 'Presentes <em>e decoração</em>',
-    intro: '<span class="e">🎁</span><div><b>Para presentear e decorar o ano todo.</b><br>Personagens, peças religiosas, decoração e utilidades. Cores podem ser personalizadas: é só pedir no WhatsApp.</div>',
-    nota: 'Valores por unidade. Cores e tamanhos podem variar conforme o pedido.',
-    grupos: ["Todos","Personagens","Religiosos","Decoração","Utilidades"],
-    itens: [
-      {id:"p01",nome:"Stitch",grupo:"Personagens",desc:"Figura grande colorida • aprox. 20 cm",price:89.9,img:"p-stitch.jpg",flag:"Destaque"},
-      {id:"p12",nome:"Pernalonga Batman",grupo:"Personagens",desc:"Figura grande colorida com capa",price:89.9,img:"p-pernalonga-batman.jpg",flag:"Novidade"},
-      {id:"p02",nome:"Baby Yoda",grupo:"Personagens",desc:"Verde acetinado com manto marrom",price:69.9,img:"p-baby-yoda.jpg"},
-      {id:"p13",nome:"Groot",grupo:"Personagens",desc:"Verde acetinado, pose dançando",price:59.9,img:"p-groot.jpg"},
-      {id:"p14",nome:"Busto Naruto",grupo:"Personagens",desc:"Filamento multicolor metálico",price:59.9,img:"p-naruto.jpg"},
-      {id:"p15",nome:"Busto Homem de Ferro",grupo:"Personagens",desc:"Cor à escolha • espaço para LED",price:54.9,img:"p-homem-ferro.jpg"},
-      {id:"p16",nome:"Kuromi",grupo:"Personagens",desc:"Colorida, preto, branco e rosa",price:44.9,img:"p-kuromi.jpg"},
-      {id:"p03",nome:"Hello Kitty",grupo:"Personagens",desc:"Colorida, com laço rosa",price:39.9,img:"p-hello-kitty.jpg"},
-      {id:"p04",nome:"Deadpool",grupo:"Personagens",desc:"Miniatura com base",price:39.9,img:"p-deadpool.jpg"},
-      {id:"p17",nome:"Busto Jesus luminária",grupo:"Religiosos",desc:"Coroa de espinhos, com luz LED interna",price:79.9,img:"p-jesus-luminaria.jpg",flag:"Mais pedido"},
-      {id:"p18",nome:"Busto Jesus coroa de espinhos",grupo:"Religiosos",desc:"Escultura em branco, rica em detalhes",price:59.9,img:"p-jesus-busto.jpg"},
-      {id:"p05",nome:"Nossa Senhora Aparecida com bandeja",grupo:"Religiosos",desc:"Porta-terço ou porta-joias • acabamento granito",price:59.9,img:"p-aparecida-bandeja.jpg"},
-      {id:"p06",nome:"Jesus de braços abertos",grupo:"Religiosos",desc:"Escultura em estilo facetado",price:49.9,img:"p-jesus-bracos.jpg"},
-      {id:"p19",nome:"Nossa Senhora com terço",grupo:"Religiosos",desc:"Manto azul, auréola e terço dourados",price:44.9,img:"p-nossa-senhora-manto.jpg",flag:"Novidade"},
-      {id:"p07",nome:"Maria com o Menino",grupo:"Religiosos",desc:"Imagem minimalista • várias cores",price:34.9,img:"p-maria-menino.jpg"},
-      {id:"p20",nome:"Chaveiro Nossa Senhora",grupo:"Religiosos",desc:"Ótimo para lembrancinhas • preço por unidade",price:12.9,img:"p-chaveiro-nossa-senhora.jpg"},
-      {id:"p08",nome:"Marcador de página religioso",grupo:"Religiosos",desc:"Espírito Santo, Aparecida, Sagrada Família ou ECC • preço por unidade",price:7.9,img:"p-marcadores-rose.jpg"},
-      {id:"p09",nome:"Coração com rosa",grupo:"Decoração",desc:"Vermelho, verde, lilás ou rosa",price:39.9,img:"p-coracao-rosa-cores.jpg",flag:"Para presentear"},
-      {id:"p21",nome:"Caixinha coração tricô",grupo:"Decoração",desc:"Com tampa e rosa em relevo • várias cores",price:29.9,img:"p-caixa-coracao-vermelha.jpg",flag:"Para presentear"},
-      {id:"p22",nome:"Mãe e bebê",grupo:"Decoração",desc:"Silhueta de mesa com flores • várias cores",price:39.9,img:"p-mae-bebe.jpg"},
-      {id:"p11",nome:"Farol com bandeja",grupo:"Decoração",desc:"Decorativo ou torre de dados para jogos",price:54.9,img:"p-farol.jpg"},
-      {id:"p10",nome:"Vaso geométrico",grupo:"Decoração",desc:"Filamento furta-cor com efeito metálico",price:44.9,img:"p-vaso-geometrico.jpg"},
-      {id:"p23",nome:"Vaso trama",grupo:"Decoração",desc:"Textura vazada em diagonal • várias cores",price:34.9,img:"p-vaso-trama.jpg"},
-      {id:"p24",nome:"Cachepô monstrinho",grupo:"Decoração",desc:"Para suculentas ou porta-lápis",price:29.9,img:"p-cachepo-monstrinho.jpg"},
-      {id:"p25",nome:"Cachepô carinha",grupo:"Decoração",desc:"Com perninhas e sorriso",price:27.9,img:"p-cachepo-carinha.jpg"},
-      {id:"p26",nome:"Fantasminha",grupo:"Decoração",desc:"Decoração divertida para Halloween",price:24.9,img:"p-fantasma.jpg"},
-      {id:"p27",nome:"Barquinho",grupo:"Decoração",desc:"Miniatura decorativa • várias cores",price:14.9,img:"p-barquinho.jpg"},
-      {id:"p28",nome:"Caixa livro",grupo:"Utilidades",desc:"Porta-objetos em formato de livro",price:49.9,img:"p-caixa-livro.jpg"},
-      {id:"p29",nome:"Baú porta-joias",grupo:"Utilidades",desc:"Com dobradiça e trava",price:34.9,img:"p-bau-porta-joias.jpg"},
-      {id:"p30",nome:"Caixa caixão",grupo:"Utilidades",desc:"Porta-objetos estilo gótico com tampa",price:34.9,img:"p-caixa-caixao.jpg"},
-      {id:"p31",nome:"Organizador de mesa",grupo:"Utilidades",desc:"5 nichos em cruz com base inclinada",price:44.9,img:"p-organizador-cruz.jpg"},
-      {id:"p32",nome:"Suporte para celular",grupo:"Utilidades",desc:"Dobrável, cor à escolha",price:14.9,img:"p-suporte-celular.jpg"}
-    ]
-  },
-  sens: {
-    titulo: 'Sensoriais <em>em 3D</em>',
-    intro: '<span class="e">🧩</span><div><b>Pequenos movimentos, muitas descobertas.</b><br>Peças para explorar, brincar e acompanhar a rotina. Para pedir, informe o código e a quantidade.</div>',
-    nota: 'Valores por unidade. Consulte condições para quantidade.',
-    grupos: ["Todos","Organização e rotina","Fidgets e articulados","Peças especiais"],
-    itens: [
-      {id:"S01",nome:"Checklist Pequeno",grupo:"Organização e rotina",desc:"6 marcadores deslizantes",price:4,img:"s-checklists.jpg"},
-      {id:"S02",nome:"Checklist Médio",grupo:"Organização e rotina",desc:"6 marcadores • tamanho médio",price:6,img:"s-checklists.jpg"},
-      {id:"S03",nome:"Checklist Grande",grupo:"Organização e rotina",desc:"8 marcadores deslizantes",price:8,img:"s-checklists.jpg"},
-      {id:"S04",nome:"Capa para Lápis",grupo:"Organização e rotina",desc:"Peças móveis para explorar com as mãos",price:5,img:"s-capa-lapis.jpg"},
-      {id:"S05",nome:"Cubo Infinito",grupo:"Fidgets e articulados",desc:"Dobras contínuas em uma peça articulada",price:10,img:"s-cubo-infinito.jpg"},
-      {id:"S06",nome:"Cubo Origami",grupo:"Fidgets e articulados",desc:"Transforme o cubo em diferentes formas",price:15,img:"s-cubo-origami.jpg",flag:"Favorito"},
-      {id:"S07",nome:"Chaveiro Flexi Rex",grupo:"Fidgets e articulados",desc:"Dinossauro articulado em chaveiro",price:5,img:"s-flexi-rex.jpg"},
-      {id:"S08",nome:"Varinha de Polvo",grupo:"Peças especiais",desc:"Polvo articulado e estrela na varinha",price:20,img:"s-varinha-polvo.jpg"},
-      {id:"S09",nome:"Dragão Flexível",grupo:"Peças especiais",desc:"Estilo cristal, corpo articulado",price:25,img:"s-dragao.jpg",flag:"Destaque"},
-      {id:"S10",nome:"Dinossauro articulado",grupo:"Fidgets e articulados",desc:"T-Rex flexível em filamento furta-cor",price:12,img:"p-dino-articulado.jpg",flag:"Novidade"},
-      {id:"S11",nome:"Lagartixa articulada",grupo:"Fidgets e articulados",desc:"Corpo flexível, cabe na mão",price:8,img:"p-lagartixa.jpg"},
-      {id:"S12",nome:"Estrela fidget",grupo:"Fidgets e articulados",desc:"Gira e se transforma em espiral",price:15,img:"p-estrela-fidget.jpg"},
-      {id:"S13",nome:"Engrenagem fidget",grupo:"Fidgets e articulados",desc:"Engrenagens que giram juntas",price:18,img:"p-engrenagem-fidget.jpg"},
-      {id:"S14",nome:"Fidget espiral e bola",grupo:"Fidgets e articulados",desc:"Peças que giram e torcem • preço por unidade",price:15,img:"p-fidget-espiral.jpg"}
-    ]
-  }
-};
+/* Os produtos ficam no arquivo produtos.json (editado pela área admin.html).
+   Esta cópia é usada só se o produtos.json não carregar. */
+const DADOS_PADRAO = {"atualizado":"2026-11-30T13:50:21.805Z","ordemCatalogos":["natal","presentes","sens"],"catalogos":{"natal":{"titulo":"Coleção de <em>Natal</em>","intro":"<div class=\"promo-txt\"><small>Promoção • Miniaturas com textura de tricô</small><div class=\"promo-prices\"><div><b>R$ 20</b><span>cada unidade</span></div><i></i><div><b class=\"g\">R$ 18</b><span>cada, levando 3 ou mais</span></div></div><p><span class=\"gift\">🎁</span><span>Na compra de <strong>5 miniaturas</strong>, ganhe uma bandeja. O desconto entra sozinho no seu pedido.</span></p></div><button class=\"promo-img\" id=\"promoZoom\" aria-label=\"Ver cartaz da Coleção de Natal\"><img src=\"assets/img/n-colecao-trico-promo.jpg\" alt=\"Cartaz da Coleção de Natal\"><span>Ver cartaz</span></button>","nota":"Valores por unidade. Peças “consulte o valor” variam conforme tamanho e cores. Fale com a gente.","grupos":["Todos","Miniaturas tricô","Decoração natalina"],"itens":[{"id":"n04","nome":"Papai Noel","grupo":"Miniaturas tricô","desc":"Miniatura com textura de tricô","price":20,"mini":true,"img":"n4-papai-noel.jpg","flag":"Mais pedido"},{"id":"n01","nome":"Pinguim de Natal","grupo":"Miniaturas tricô","desc":"Miniatura com textura de tricô","price":20,"mini":true,"img":"n4-pinguim.jpg","flag":"Mais pedido"},{"id":"n02","nome":"Boneco de Neve","grupo":"Miniaturas tricô","desc":"Miniatura com gorro e cachecol","price":20,"mini":true,"img":"n4-boneco-neve.jpg"},{"id":"n24","nome":"Cachorrinho de Natal","grupo":"Miniaturas tricô","desc":"Miniatura com gorro de Natal","price":20,"mini":true,"img":"n4-cachorrinho.jpg","flag":"Novidade"},{"id":"n25","nome":"Gatinho de Natal","grupo":"Miniaturas tricô","desc":"Miniatura com gorro de Natal","price":20,"mini":true,"img":"n4-gatinho.jpg","flag":"Novidade"},{"id":"n05","nome":"Ursinho de Natal","grupo":"Miniaturas tricô","desc":"Miniatura com gorro de Natal","price":20,"mini":true,"img":"n4-ursinho.jpg"},{"id":"n06","nome":"Biscoito de Natal","grupo":"Miniaturas tricô","desc":"Miniatura com textura de tricô","price":20,"mini":true,"img":"n4-biscoito.jpg"},{"id":"n26","nome":"Rena de Natal","grupo":"Miniaturas tricô","desc":"Miniatura com textura de tricô","price":20,"mini":true,"img":"n4-rena.jpg","flag":"Novidade"},{"id":"n03","nome":"Árvore de Natal","grupo":"Miniaturas tricô","desc":"Miniatura com textura de tricô","price":20,"mini":true,"img":"n4-arvore.jpg"},{"id":"n07","nome":"Jesus","grupo":"Decoração natalina","desc":"Textura de tricô","price":null,"img":"n-jesus.jpg"},{"id":"n08","nome":"Presépio","grupo":"Decoração natalina","desc":"Textura de tricô","price":null,"img":"n-presepio.jpg"},{"id":"n27","nome":"Presépio com estrela","grupo":"Decoração natalina","desc":"Sagrada Família sob arco com estrela • acabamento granito","price":59.9,"img":"n3-presepio-estrela.jpg","flag":"Novidade","cores":["Branco Off White","Mármore","Pérola V-silk","Dourado V-silk","Bege Caucasiano","Azul","Rosa"]},{"id":"n30","nome":"Presépio luminária","grupo":"Decoração natalina","desc":"Gruta vazada com espaço para vela","price":64.9,"img":"n3-presepio-luminaria.jpg","flag":"Novidade","cores":["Branco Off White","Pérola V-silk","Bege Caucasiano"]},{"id":"n28","nome":"Árvore de Natal com estrela","grupo":"Decoração natalina","desc":"Folhas em camadas, verde acetinado","price":34.9,"img":"n3-arvore-folhas.jpg","flag":"Novidade"},{"id":"n09","nome":"Enfeite Feliz Natal","grupo":"Decoração natalina","desc":"Letreiro de mesa com floco de neve","price":39.9,"img":"n-feliz-natal.jpg","cores":["Vermelho Velvet","Vermelho V-silk","Branco Off White","Dourado V-silk","Verde Velvet"]},{"id":"n29","nome":"Letreiro Feliz Natal","grupo":"Decoração natalina","desc":"Duas peças com flocos de neve em relevo","price":34.9,"img":"n3-feliz-natal-letreiro.jpg","cores":["Vermelho Velvet","Vermelho V-silk","Branco Off White","Dourado V-silk","Verde Velvet"]},{"id":"n10","nome":"Calendário do Advento","grupo":"Decoração natalina","desc":"Contagem regressiva até o Natal","price":null,"img":"n-calendario-advento.jpg","flag":"Novidade"},{"id":"n11","nome":"Árvores decorativas","grupo":"Decoração natalina","desc":"Par de árvores com estrela","price":null,"img":"n-arvores-decorativas.jpg"},{"id":"n12","nome":"Renas decorativas","grupo":"Decoração natalina","desc":"Trio de renas texturizadas","price":null,"img":"n-renas-decorativas.jpg"},{"id":"n13","nome":"Bandeja vila natalina","grupo":"Decoração natalina","desc":"Bandeja com vilarejo em relevo","price":null,"img":"n-bandeja-vila.jpg"},{"id":"n14","nome":"Porta-copos floco de neve","grupo":"Decoração natalina","desc":"Conjunto com suporte","price":null,"img":"n-porta-copos.jpg"},{"id":"n15","nome":"Diorama floresta natalina","grupo":"Decoração natalina","desc":"Cervo, raposa e coelho na floresta","price":null,"img":"n-diorama-floresta.jpg"},{"id":"n16","nome":"Caixa de presente","grupo":"Decoração natalina","desc":"Caixa com textura de tricô e laço","price":null,"img":"n-caixa-presente.jpg"},{"id":"n17","nome":"Presentes decorativos","grupo":"Decoração natalina","desc":"Par de presentes vazados","price":null,"img":"n-presentes-decorativos.jpg"},{"id":"n18","nome":"Boneco de neve sentado","grupo":"Decoração natalina","desc":"Articulado, para sentar na prateleira","price":null,"img":"n-boneco-neve-sentado.jpg"},{"id":"n19","nome":"Globo vila natalina","grupo":"Decoração natalina","desc":"Globo com vilarejo iluminado","price":null,"img":"n-globo-vila.jpg","flag":"Novidade"},{"id":"n20","nome":"Árvores natalinas coloridas","grupo":"Decoração natalina","desc":"Trio de árvores com base","price":null,"img":"n-arvores-coloridas.jpg"},{"id":"n21","nome":"Renas brancas","grupo":"Decoração natalina","desc":"Trio de renas","price":null,"img":"n-renas-brancas.jpg"},{"id":"n22","nome":"Ho Ho Ho • modelo 1","grupo":"Decoração natalina","desc":"Letreiro com Papai Noel, boneco e rena","price":null,"img":"n-hohoho-1.jpg"},{"id":"n23","nome":"Ho Ho Ho • modelo 2","grupo":"Decoração natalina","desc":"Letreiro com bola, boneco e elfo","price":null,"img":"n-hohoho-2.jpg"}]},"presentes":{"titulo":"Presentes <em>e decoração</em>","intro":"<span class=\"e\">🎁</span><div><b>Para presentear e decorar o ano todo.</b><br>Personagens, peças religiosas, decoração e utilidades. Cores podem ser personalizadas: é só pedir no WhatsApp.</div>","nota":"Valores por unidade. Cores e tamanhos podem variar conforme o pedido.","grupos":["Todos","Personagens","Religiosos","Decoração","Utilidades"],"itens":[{"id":"p01","nome":"Stitch","grupo":"Personagens","desc":"Figura grande colorida • aprox. 20 cm","price":89.9,"img":"p-stitch.jpg","flag":"Destaque"},{"id":"p12","nome":"Pernalonga Batman","grupo":"Personagens","desc":"Figura grande colorida com capa","price":89.9,"img":"p-pernalonga-batman.jpg","flag":"Novidade"},{"id":"p02","nome":"Baby Yoda","grupo":"Personagens","desc":"Verde acetinado com manto marrom","price":69.9,"img":"p-baby-yoda.jpg"},{"id":"p13","nome":"Groot","grupo":"Personagens","desc":"Verde acetinado, pose dançando","price":59.9,"img":"p-groot.jpg","cores":["Verde Velvet","Verde Oliva","Verde Neon","Dourado V-silk"]},{"id":"p14","nome":"Busto Naruto","grupo":"Personagens","desc":"Filamento multicolor metálico","price":59.9,"img":"p-naruto.jpg"},{"id":"p15","nome":"Busto Homem de Ferro","grupo":"Personagens","desc":"Cor à escolha • espaço para LED","price":54.9,"img":"p-homem-ferro.jpg","cores":["Branco Off White","Preto Velvet","Cinza Claro","Grafite","Vermelho Velvet","Azul","Verde Velvet","Rosa","Roxo","Dourado V-silk"]},{"id":"p16","nome":"Kuromi","grupo":"Personagens","desc":"Colorida, preto, branco e rosa","price":44.9,"img":"p-kuromi.jpg"},{"id":"p03","nome":"Hello Kitty","grupo":"Personagens","desc":"Colorida, com laço rosa","price":39.9,"img":"p-hello-kitty.jpg"},{"id":"p04","nome":"Deadpool","grupo":"Personagens","desc":"Miniatura com base","price":39.9,"img":"p-deadpool.jpg","cores":["Branco Off White","Preto Velvet","Cinza Claro","Grafite","Vermelho Velvet","Azul","Verde Velvet","Rosa","Roxo","Dourado V-silk"]},{"id":"p17","nome":"Busto Jesus luminária","grupo":"Religiosos","desc":"Coroa de espinhos, com luz LED interna","price":79.9,"img":"p-jesus-luminaria.jpg","flag":"Mais pedido","cores":["Branco Off White","Bege Caucasiano"]},{"id":"p18","nome":"Busto Jesus coroa de espinhos","grupo":"Religiosos","desc":"Escultura em branco, rica em detalhes","price":59.9,"img":"p-jesus-busto.jpg","cores":["Branco Off White","Mármore","Pérola V-silk","Dourado V-silk","Bege Caucasiano","Azul","Rosa"]},{"id":"p05","nome":"Nossa Senhora Aparecida com bandeja","grupo":"Religiosos","desc":"Porta-terço ou porta-joias • acabamento granito","price":59.9,"img":"p-aparecida-bandeja.jpg","cores":["Branco Off White","Mármore","Pérola V-silk","Dourado V-silk","Bege Caucasiano","Azul","Rosa"]},{"id":"p06","nome":"Jesus de braços abertos","grupo":"Religiosos","desc":"Escultura em estilo facetado","price":49.9,"img":"p-jesus-bracos.jpg","cores":["Branco Off White","Mármore","Pérola V-silk","Dourado V-silk","Bege Caucasiano","Azul","Rosa"]},{"id":"p19","nome":"Nossa Senhora com terço","grupo":"Religiosos","desc":"Manto azul, auréola e terço dourados","price":44.9,"img":"p-nossa-senhora-manto.jpg","flag":"Novidade"},{"id":"p07","nome":"Maria com o Menino","grupo":"Religiosos","desc":"Imagem minimalista • várias cores","price":34.9,"img":"p-maria-menino.jpg","cores":["Branco Off White","Pérola V-silk","Dourado V-silk","Bege Caucasiano","Azul","Rosa"]},{"id":"p20","nome":"Chaveiro Nossa Senhora","grupo":"Religiosos","desc":"Ótimo para lembrancinhas • preço por unidade","price":12.9,"img":"p-chaveiro-nossa-senhora.jpg"},{"id":"p08","nome":"Marcador de página religioso","grupo":"Religiosos","desc":"Espírito Santo, Aparecida, Sagrada Família ou ECC • preço por unidade","price":7.9,"img":"p-marcadores-rose.jpg","cores":["Bege Caucasiano","Branco Off White","Dourado V-silk","Rosa","Azul","Preto Velvet"]},{"id":"p09","nome":"Coração com rosa","grupo":"Decoração","desc":"Vermelho, verde, lilás ou rosa","price":39.9,"img":"p-coracao-rosa-cores.jpg","flag":"Para presentear","cores":["Vermelho Velvet","Vermelho V-silk","Rosa","Rosa Púrpura","Roxo","Verde Tiffany","Bege Caucasiano","Branco Off White"]},{"id":"p21","nome":"Caixinha coração tricô","grupo":"Decoração","desc":"Com tampa e rosa em relevo • várias cores","price":29.9,"img":"p-caixa-coracao-vermelha.jpg","flag":"Para presentear","cores":["Vermelho Velvet","Vermelho V-silk","Rosa","Rosa Púrpura","Roxo","Verde Tiffany","Bege Caucasiano","Branco Off White"]},{"id":"p22","nome":"Mãe e bebê","grupo":"Decoração","desc":"Silhueta de mesa com flores • várias cores","price":39.9,"img":"p-mae-bebe.jpg","cores":["Branco Off White","Preto Velvet","Cinza Claro","Grafite","Vermelho Velvet","Azul","Verde Velvet","Rosa","Roxo","Dourado V-silk"]},{"id":"p11","nome":"Farol com bandeja","grupo":"Decoração","desc":"Decorativo ou torre de dados para jogos","price":54.9,"img":"p-farol.jpg","cores":["Branco Off White","Mármore","Cinza Claro","Azul","Preto Velvet","Bege Caucasiano"]},{"id":"p10","nome":"Vaso geométrico","grupo":"Decoração","desc":"Filamento furta-cor com efeito metálico","price":44.9,"img":"p-vaso-geometrico.jpg","cores":["Dourado V-silk","Inox V-silk","Vermelho V-silk","Pérola V-silk","Preto Velvet"]},{"id":"p23","nome":"Vaso trama","grupo":"Decoração","desc":"Textura vazada em diagonal • várias cores","price":34.9,"img":"p-vaso-trama.jpg","cores":["Branco Off White","Preto Velvet","Cinza Claro","Grafite","Vermelho Velvet","Azul","Verde Velvet","Rosa","Roxo","Dourado V-silk"]},{"id":"p24","nome":"Cachepô monstrinho","grupo":"Decoração","desc":"Para suculentas ou porta-lápis","price":29.9,"img":"p-cachepo-monstrinho.jpg","cores":["Branco Off White","Preto Velvet","Cinza Claro","Grafite","Vermelho Velvet","Azul","Verde Velvet","Rosa","Roxo","Dourado V-silk"]},{"id":"p25","nome":"Cachepô carinha","grupo":"Decoração","desc":"Com perninhas e sorriso","price":27.9,"img":"p-cachepo-carinha.jpg","cores":["Branco Off White","Preto Velvet","Cinza Claro","Grafite","Vermelho Velvet","Azul","Verde Velvet","Rosa","Roxo","Dourado V-silk"]},{"id":"p26","nome":"Fantasminha","grupo":"Decoração","desc":"Decoração divertida para Halloween","price":24.9,"img":"p-fantasma.jpg","cores":["Preto Velvet","Branco Off White","Grafite","Laranja","Roxo"]},{"id":"p27","nome":"Barquinho","grupo":"Decoração","desc":"Miniatura decorativa • várias cores","price":14.9,"img":"p-barquinho.jpg","cores":["Branco Off White","Preto Velvet","Cinza Claro","Grafite","Vermelho Velvet","Azul","Verde Velvet","Rosa","Roxo","Dourado V-silk"]},{"id":"p28","nome":"Caixa livro","grupo":"Utilidades","desc":"Porta-objetos em formato de livro","price":49.9,"img":"p-caixa-livro.jpg"},{"id":"p29","nome":"Baú porta-joias","grupo":"Utilidades","desc":"Com dobradiça e trava","price":34.9,"img":"p-bau-porta-joias.jpg","cores":["Branco Off White","Mármore","Preto Velvet","Rosa","Azul","Dourado V-silk"]},{"id":"p30","nome":"Caixa caixão","grupo":"Utilidades","desc":"Porta-objetos estilo gótico com tampa","price":34.9,"img":"p-caixa-caixao.jpg","cores":["Preto Velvet","Grafite","Vermelho Velvet","Roxo"]},{"id":"p31","nome":"Organizador de mesa","grupo":"Utilidades","desc":"5 nichos em cruz com base inclinada","price":44.9,"img":"p-organizador-cruz.jpg","cores":["Branco Off White","Preto Velvet","Cinza Claro","Grafite","Vermelho Velvet","Azul","Verde Velvet","Rosa","Roxo","Dourado V-silk"]},{"id":"p32","nome":"Suporte para celular","grupo":"Utilidades","desc":"Dobrável, cor à escolha","price":14.9,"img":"p-suporte-celular.jpg","cores":["Branco Off White","Preto Velvet","Cinza Claro","Grafite","Vermelho Velvet","Azul","Verde Velvet","Rosa","Roxo","Dourado V-silk"]}]},"sens":{"titulo":"Sensoriais <em>em 3D</em>","intro":"<span class=\"e\">🧩</span><div><b>Pequenos movimentos, muitas descobertas.</b><br>Peças para explorar, brincar e acompanhar a rotina. Para pedir, informe o código e a quantidade.</div>","nota":"Valores por unidade. Consulte condições para quantidade.","grupos":["Todos","Organização e rotina","Fidgets e articulados","Peças especiais"],"itens":[{"id":"S01","nome":"Checklist Pequeno","grupo":"Organização e rotina","desc":"6 marcadores deslizantes","price":4,"img":"s-checklists.jpg"},{"id":"S02","nome":"Checklist Médio","grupo":"Organização e rotina","desc":"6 marcadores • tamanho médio","price":6,"img":"s-checklists.jpg"},{"id":"S03","nome":"Checklist Grande","grupo":"Organização e rotina","desc":"8 marcadores deslizantes","price":8,"img":"s-checklists.jpg"},{"id":"S04","nome":"Capa para Lápis","grupo":"Organização e rotina","desc":"Peças móveis para explorar com as mãos","price":5,"img":"s-capa-lapis.jpg"},{"id":"S05","nome":"Cubo Infinito","grupo":"Fidgets e articulados","desc":"Dobras contínuas em uma peça articulada","price":10,"img":"s-cubo-infinito.jpg","cores":["Verde Neon","Laranja","Azul","Rosa Púrpura","Verde Tiffany","Dourado V-silk","Inox V-silk"]},{"id":"S06","nome":"Cubo Origami","grupo":"Fidgets e articulados","desc":"Transforme o cubo em diferentes formas","price":15,"img":"s-cubo-origami.jpg","flag":"Favorito"},{"id":"S07","nome":"Chaveiro Flexi Rex","grupo":"Fidgets e articulados","desc":"Dinossauro articulado em chaveiro","price":5,"img":"s-flexi-rex.jpg","cores":["Verde Neon","Laranja","Azul","Rosa Púrpura","Verde Tiffany","Dourado V-silk","Inox V-silk"]},{"id":"S08","nome":"Varinha de Polvo","grupo":"Peças especiais","desc":"Polvo articulado e estrela na varinha","price":20,"img":"s-varinha-polvo.jpg"},{"id":"S09","nome":"Dragão Flexível","grupo":"Peças especiais","desc":"Estilo cristal, corpo articulado","price":25,"img":"s-dragao.jpg","flag":"Destaque"},{"id":"S10","nome":"Dinossauro articulado","grupo":"Fidgets e articulados","desc":"T-Rex flexível em filamento furta-cor","price":12,"img":"p-dino-articulado.jpg","flag":"Novidade","cores":["Verde Neon","Laranja","Azul","Rosa Púrpura","Verde Tiffany","Dourado V-silk","Inox V-silk"]},{"id":"S11","nome":"Lagartixa articulada","grupo":"Fidgets e articulados","desc":"Corpo flexível, cabe na mão","price":8,"img":"p-lagartixa.jpg","cores":["Verde Neon","Laranja","Azul","Rosa Púrpura","Verde Tiffany","Dourado V-silk","Inox V-silk"]},{"id":"S12","nome":"Estrela fidget","grupo":"Fidgets e articulados","desc":"Gira e se transforma em espiral","price":15,"img":"p-estrela-fidget.jpg","cores":["Verde Neon","Laranja","Azul","Rosa Púrpura","Verde Tiffany","Dourado V-silk","Inox V-silk"]},{"id":"S13","nome":"Engrenagem fidget","grupo":"Fidgets e articulados","desc":"Engrenagens que giram juntas","price":18,"img":"p-engrenagem-fidget.jpg","cores":["Verde Neon","Laranja","Azul","Rosa Púrpura","Verde Tiffany","Dourado V-silk","Inox V-silk"]},{"id":"S14","nome":"Fidget espiral e bola","grupo":"Fidgets e articulados","desc":"Peças que giram e torcem • preço por unidade","price":15,"img":"p-fidget-espiral.jpg","cores":["Verde Neon","Laranja","Azul","Rosa Púrpura","Verde Tiffany","Dourado V-silk","Inox V-silk"]}]}},"paleta":{"Branco Off White":"#F2EFE6","Branco Dental":"#FBFBF8","Preto Velvet":"#1B1B1B","Cinza Claro":"#BFC1C2","Grafite":"#4A4D50","Vermelho Velvet":"#B3122A","Verde Velvet":"#2E7D46","Verde Oliva":"#5E6B3A","Azul":"#1F5FBF","Roxo":"#6A3D9A","Rosa":"#F4A6C0","Rosa Púrpura":"#C2185B","Laranja":"#F07A1A","Bege Caucasiano":"#E8CDB0","Verde Tiffany":"#6CCFC0","Dourado V-silk":"linear-gradient(135deg,#F6D77E,#B8892B)","Pérola V-silk":"linear-gradient(135deg,#FFFDF7,#D9D0BE)","Inox V-silk":"linear-gradient(135deg,#EEF1F4,#8E959C)","Vermelho V-silk":"linear-gradient(135deg,#F0435A,#8E0A1E)","Verde Neon":"#59D93A","Mármore":"radial-gradient(circle at 30% 30%,#8a8a8a 0 1px,transparent 1.5px) 0 0/6px 6px,#ECEAE5"}};
+let CATALOGOS = DADOS_PADRAO.catalogos;
 
 /* ================= LÓGICA ================= */
 const $ = s => document.querySelector(s);
 const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const waURL = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
-const ALL = {}; Object.values(CATALOGOS).forEach(c=>c.itens.forEach(i=>ALL[i.id]=i));
+const ALL = {};
+function indexar(){ Object.keys(ALL).forEach(k=>delete ALL[k]); Object.values(CATALOGOS).forEach(c=>c.itens.forEach(i=>ALL[i.id]=i)); }
+indexar();
 
 /* ===== Opções de cor (peças de uma cor só) =====
    Para mudar as cores de uma peça, edite a lista dela abaixo. */
 // Cores dos filamentos Voolt3D (Velvet, Premium e V-silk)
-const COR_HEX = {
-  "Branco Off White":"#F2EFE6","Branco Dental":"#FBFBF8","Preto Velvet":"#1B1B1B","Cinza Claro":"#BFC1C2","Grafite":"#4A4D50",
-  "Vermelho Velvet":"#B3122A","Verde Velvet":"#2E7D46","Verde Oliva":"#5E6B3A","Azul":"#1F5FBF","Roxo":"#6A3D9A",
-  "Rosa":"#F4A6C0","Rosa Púrpura":"#C2185B","Laranja":"#F07A1A","Bege Caucasiano":"#E8CDB0","Verde Tiffany":"#6CCFC0",
-  "Dourado V-silk":"linear-gradient(135deg,#F6D77E,#B8892B)","Pérola V-silk":"linear-gradient(135deg,#FFFDF7,#D9D0BE)",
-  "Inox V-silk":"linear-gradient(135deg,#EEF1F4,#8E959C)","Vermelho V-silk":"linear-gradient(135deg,#F0435A,#8E0A1E)","Verde Neon":"#59D93A",
-  "Mármore":"radial-gradient(circle at 30% 30%,#8a8a8a 0 1px,transparent 1.5px) 0 0/6px 6px,#ECEAE5"
-};
-const P_BASE=["Branco Off White","Preto Velvet","Cinza Claro","Grafite","Vermelho Velvet","Azul","Verde Velvet","Rosa","Roxo","Dourado V-silk"];
-const P_RELIG=["Branco Off White","Pérola V-silk","Dourado V-silk","Bege Caucasiano","Azul","Rosa"];
-const P_RELIG_BRANCO=["Branco Off White","Mármore","Pérola V-silk","Dourado V-silk","Bege Caucasiano","Azul","Rosa"]; // mármore só em peças brancas
-const P_ROMANT=["Vermelho Velvet","Vermelho V-silk","Rosa","Rosa Púrpura","Roxo","Verde Tiffany","Bege Caucasiano","Branco Off White"];
-const P_FIDGET=["Verde Neon","Laranja","Azul","Rosa Púrpura","Verde Tiffany","Dourado V-silk","Inox V-silk"];
-const P_NATAL=["Vermelho Velvet","Vermelho V-silk","Branco Off White","Dourado V-silk","Verde Velvet"];
-const CORES_POR_ITEM = {
-  n09:P_NATAL, n29:P_NATAL, n27:P_RELIG_BRANCO, n30:["Branco Off White","Pérola V-silk","Bege Caucasiano"],
-  p04:P_BASE, p15:P_BASE, p13:["Verde Velvet","Verde Oliva","Verde Neon","Dourado V-silk"], p17:["Branco Off White","Bege Caucasiano"], p18:P_RELIG_BRANCO,
-  p05:P_RELIG_BRANCO, p06:P_RELIG_BRANCO, p07:P_RELIG, p08:["Bege Caucasiano","Branco Off White","Dourado V-silk","Rosa","Azul","Preto Velvet"],
-  p09:P_ROMANT, p21:P_ROMANT, p22:P_BASE, p11:["Branco Off White","Mármore","Cinza Claro","Azul","Preto Velvet","Bege Caucasiano"], p10:["Dourado V-silk","Inox V-silk","Vermelho V-silk","Pérola V-silk","Preto Velvet"],
-  p23:P_BASE, p24:P_BASE, p25:P_BASE, p26:["Preto Velvet","Branco Off White","Grafite","Laranja","Roxo"], p27:P_BASE, p29:["Branco Off White","Mármore","Preto Velvet","Rosa","Azul","Dourado V-silk"], p30:["Preto Velvet","Grafite","Vermelho Velvet","Roxo"], p31:P_BASE, p32:P_BASE,
-  S05:P_FIDGET, S07:P_FIDGET, S10:P_FIDGET, S11:P_FIDGET, S12:P_FIDGET, S13:P_FIDGET, S14:P_FIDGET
-};
-Object.entries(CORES_POR_ITEM).forEach(([id,c])=>{ if(ALL[id]) ALL[id].cores=c; });
+const COR_HEX = Object.assign({}, DADOS_PADRAO.paleta);
 const corSel = {};
 const loadImg = src => new Promise(r=>{const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src=src;});
 const SHADE = []; // a foto não muda de cor: a cor escolhida aparece só no nome
@@ -1038,17 +932,18 @@ const closeBag=()=>{drawer.classList.remove("open");scrim.classList.remove("open
 $("#openBag").onclick=openBag; $("#closeBag").onclick=closeBag; scrim.onclick=closeBag;
 
 // Pop-up das categorias (Explore por categoria)
+const doGrupo=(c,gs)=>()=>(CATALOGOS[c]?CATALOGOS[c].itens:[]).filter(i=>gs.includes(i.grupo));
 const CATEGORIAS={
-  natal:{eyebrow:"Coleção de Natal",titulo:"Natal",desc:"Bonecos com textura de tricô para presentear e decorar.",ids:["n04","n01","n02","n24","n25","n05","n06","n26","n03"],cat:"natal",grupo:"Miniaturas tricô"},
-  flex:{eyebrow:"Sensoriais",titulo:"Flexíveis",desc:"Peças articuladas que se mexem de verdade.",ids:["S07","S08","S09","n18"],cat:"sens",grupo:"Todos"},
-  fidget:{eyebrow:"Sensoriais",titulo:"Fidgets e rotina",desc:"Para explorar com as mãos e organizar o dia a dia.",ids:["S05","S06","S04","S01","S02","S03"],cat:"sens",grupo:"Todos"},
-  deco:{eyebrow:"Coleção de Natal",titulo:"Decoração",desc:"Presépio e peças para enfeitar a casa e a mesa de Natal.",ids:["n08","n07","n09","n10","n11","n12","n13","n14","n15","n16","n17","n19","n20","n21","n22","n23"],cat:"natal",grupo:"Decoração natalina"}
+  natal:{eyebrow:"Coleção de Natal",titulo:"Natal",desc:"Bonecos com textura de tricô para presentear e decorar.",itens:()=>(CATALOGOS.natal?CATALOGOS.natal.itens:[]).filter(i=>i.mini),cat:"natal",grupo:"Miniaturas tricô"},
+  flex:{eyebrow:"Sensoriais",titulo:"Flexíveis",desc:"Peças articuladas que se mexem de verdade.",itens:()=>(CATALOGOS.sens?CATALOGOS.sens.itens:[]).filter(i=>i.grupo==="Peças especiais"||/flex|articulad/i.test(i.nome+" "+i.desc)),cat:"sens",grupo:"Todos"},
+  fidget:{eyebrow:"Sensoriais",titulo:"Fidgets e rotina",desc:"Para explorar com as mãos e organizar o dia a dia.",itens:doGrupo("sens",["Fidgets e articulados","Organização e rotina"]),cat:"sens",grupo:"Todos"},
+  deco:{eyebrow:"Coleção de Natal",titulo:"Decoração",desc:"Presépio e peças para enfeitar a casa e a mesa de Natal.",itens:doGrupo("natal",["Decoração natalina"]),cat:"natal",grupo:"Decoração natalina"}
 };
 let cmKey=null; const cm=$("#cm");
 function openCM(k){
   const C=CATEGORIAS[k]; cmKey=k;
   $("#cmEyebrow").textContent=C.eyebrow; $("#cmTitle").textContent=C.titulo; $("#cmDesc").textContent=C.desc;
-  $("#cmList").innerHTML=C.ids.map(id=>{const i=ALL[id];return `<div class="cm-item" data-cmi="${id}"><img src="${IMG+i.img}" alt="${i.nome}" loading="lazy"><div class="b"><b>${i.nome}</b>${swatches(i)}<div class="f">${i.price!=null?`<div class="price">${brl(i.price)}</div>`:`<div class="price ask">Consulte o valor</div>`}<div class="ctrl" data-ctrl="${id}">${ctrlHTML(id)}</div></div></div></div>`}).join("");
+  $("#cmList").innerHTML=C.itens().map(i=>{const id=i.id;return `<div class="cm-item" data-cmi="${id}"><img src="${IMG+i.img}" alt="${i.nome}" loading="lazy"><div class="b"><b>${i.nome}</b>${swatches(i)}<div class="f">${i.price!=null?`<div class="price">${brl(i.price)}</div>`:`<div class="price ask">Consulte o valor</div>`}<div class="ctrl" data-ctrl="${id}">${ctrlHTML(id)}</div></div></div></div>`}).join("");
   $("#cmList").scrollTop=0; setTimeout(applyCores,0); cm.classList.add("open"); document.body.style.overflow="hidden";
 }
 function closeCM(){cm.classList.remove("open"); document.body.style.overflow="";}
@@ -1266,6 +1161,48 @@ $("#pdfOrder").addEventListener("click",async()=>{
 });
 
 updateBag(); render(); requestAnimationFrame(movePill);
+
+// ===== Banners da capa (carrossel) =====
+let SLIDES=[], slideAt=0, slideT=null;
+const SLIDE_MS=7000;
+function mostrarSlide(n,anim=true){
+  if(!SLIDES.length) return; slideAt=(n+SLIDES.length)%SLIDES.length; const b=SLIDES[slideAt];
+  document.querySelectorAll("#heroBg img").forEach((im,k)=>{ im.classList.toggle("on",k===slideAt); if(k===slideAt){ im.style.animation="none"; void im.offsetWidth; im.style.animation=""; } });
+  const set=()=>{ const t=(id,v)=>{ $(id).textContent=v||""; };
+    t("#bnChamada",b.chamada); t("#bnDestaque",b.destaque); t("#bnTitulo",b.titulo); t("#bnTexto",b.texto); t("#bnBotaoTxt",b.botao);
+    $("#bnChamada").parentNode.style.display=b.chamada?"":"none"; $("#bnDestaque").style.display=b.destaque?"":"none";
+    $("#bnTexto").style.display=b.texto?"":"none"; $("#bnBotao").style.display=b.botao?"":"none";
+    $("#bnBotao").dataset.goto=(b.botaoCatalogo&&CATALOGOS[b.botaoCatalogo])?b.botaoCatalogo:"natal";
+    $("#heroTxt").classList.remove("fade"); };
+  if(anim){ $("#heroTxt").classList.add("fade"); setTimeout(set,420); } else set();
+  document.querySelectorAll("#heroDots button").forEach((d,k)=>{ d.classList.remove("on"); void d.offsetWidth; d.classList.toggle("on",k===slideAt); });
+  clearTimeout(slideT);
+  if(SLIDES.length>1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) slideT=setTimeout(()=>mostrarSlide(slideAt+1),SLIDE_MS);
+}
+function aplicarBanners(list,faixa){
+  if(Array.isArray(list)&&list.length){
+    SLIDES=list.filter(b=>b&&b.imagem);
+    if(SLIDES.length){
+      $("#heroBg").innerHTML=SLIDES.map((b,k)=>`<img src="${IMG+b.imagem}" alt="" ${k?'loading="lazy"':""}>`).join("");
+      $("#heroDots").innerHTML=SLIDES.length>1?SLIDES.map((b,k)=>`<button type="button" aria-label="Banner ${k+1}" style="--dur:${SLIDE_MS}ms"></button>`).join(""):"";
+      mostrarSlide(0,false);
+    }
+  }
+  if(faixa&&faixa.length){ const h=faixa.map(f=>`<span>${String(f).replace(/[<>&]/g,"")}</span>`).join(""); $("#bnFaixa").innerHTML=h+h; }
+}
+$("#heroDots").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) mostrarSlide([...b.parentNode.children].indexOf(b)); });
+(()=>{ let x0=null; const h=$("#inicio");
+  h.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;},{passive:true});
+  h.addEventListener("touchend",e=>{ if(x0==null||SLIDES.length<2) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) mostrarSlide(slideAt+(dx<0?1:-1)); x0=null; });
+})();
+// Carrega os produtos atualizados (produtos.json, editado pela área admin)
+fetch("produtos.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
+  if(!d||!d.catalogos) return;
+  CATALOGOS=d.catalogos; Object.assign(COR_HEX,d.paleta||{}); indexar(); aplicarBanners(d.banners||(d.banner?[d.banner]:null), d.faixa||(d.banner&&d.banner.faixa));
+  Object.keys(bag).forEach(k=>{ if(!itemOf(k)) delete bag[k]; }); save();
+  if(!CATALOGOS[cat]) cat="natal"; grupo="Todos";
+  updateBag(); render();
+}).catch(()=>{});
 </script>
 </body>
 </html>

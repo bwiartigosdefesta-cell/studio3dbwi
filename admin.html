@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Área administrativa | BWI Studio 3D</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16202E;--muted:#5B6575;--line:#E7E1D6;--cream:#FBF8F3;--cream2:#F3ECE1;--red:#A3162A;--blue:#1D3FA6;--green:#1F7A45;--orange:#FF6B1A;--serif:"Bricolage Grotesque",system-ui,sans-serif;--font:"Onest",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:var(--cream);line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font:inherit;font-size:15px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;width:100%;outline:none;color:var(--ink)}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+textarea{resize:vertical;min-height:70px}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.brand img{width:38px;height:38px;border-radius:10px}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14.5px;transition:transform .15s,opacity .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.b-dark{background:var(--ink);color:#fff}.b-green{background:var(--green);color:#fff}.b-red{background:#fff;color:var(--red);border:1.5px solid #F1C9CF}.b-ghost{border:1.5px solid var(--line);background:#fff}
+.pend{font-size:13px;color:var(--orange);font-weight:700}
+main{padding:28px 0 80px}
+h1{font-family:var(--serif);font-size:30px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14.5px;margin:4px 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.login{max-width:560px;margin:30px auto}
+.login label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+.login .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.hint a{color:var(--blue)}
+details.help{margin-top:16px;background:var(--cream);border-radius:14px;padding:12px 14px;font-size:13.5px}
+details.help summary{cursor:pointer;font-weight:700}
+details.help ol{margin:8px 0 0 18px;display:grid;gap:4px}
+.msg{margin-top:14px;padding:10px 12px;border-radius:12px;font-size:14px;display:none}
+.msg.err{display:block;background:#FDECEE;color:#8A1020}.msg.ok{display:block;background:#E8F7EE;color:#14532D}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tabs{display:inline-flex;background:var(--cream2);border-radius:999px;padding:4px;gap:2px}
+.tab{padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;color:var(--muted)}
+.tab.on{background:var(--ink);color:#fff}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools input{width:220px;padding:9px 13px;border-radius:999px}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.item img{width:72px;height:72px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.item b{display:block;font-size:15.5px}
+.item .meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:2px}
+.item .price{font-family:var(--serif);font-weight:800}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--cream2);font-size:11.5px;font-weight:700;color:var(--ink)}
+.tag.new{background:#FFF1E6;color:#B44A00}.tag.edit{background:#E8EDFB;color:var(--blue)}
+.acts{display:flex;gap:4px}
+.ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);background:#fff;font-size:15px}
+.ic:hover{background:var(--cream2)}
+.empty{text-align:center;color:var(--muted);padding:40px}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(10,14,22,.5);display:none;place-items:center;padding:16px;z-index:50}
+.ov.open{display:grid}
+.mod{background:#fff;border-radius:22px;width:min(720px,100%);max-height:92vh;overflow:auto}
+.mod-h{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
+.mod-h h2{font-family:var(--serif);font-size:22px}
+.mod-b{padding:20px 22px;display:grid;grid-template-columns:200px 1fr;gap:20px}
+.mod-f{padding:14px 22px 20px;display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);position:sticky;bottom:0;background:#fff}
+.photo{display:flex;flex-direction:column;gap:8px}
+.photo .pv{width:200px;height:200px;border-radius:16px;border:1.5px dashed #C9D3EE;background:#F5F7FD;display:grid;place-items:center;overflow:hidden;cursor:pointer;position:relative;text-align:center;font-size:13px;color:var(--muted);padding:10px}
+.photo .pv img{width:100%;height:100%;object-fit:contain;background:#fff}
+.photo input[type=file]{display:none}
+.f{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.f label{font-size:13px;font-weight:700}
+.f label em{font-style:normal;font-weight:500;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:10px}
+.chk input{width:auto}
+.cores{display:flex;flex-wrap:wrap;gap:6px}
+.cor{display:flex;align-items:center;gap:6px;padding:5px 10px 5px 6px;border:1.5px solid var(--line);border-radius:999px;font-size:12.5px;cursor:pointer;user-select:none}
+.cor i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.cor.on{border-color:var(--ink);background:var(--cream)}
+.bn{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start}
+.bn-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ic:disabled{opacity:.35}
+.bn-pv{border-radius:18px;min-height:300px;background-color:#6E0D19;background-size:cover;background-position:center;color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.bn-pv small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.9}
+.bn-pv em{font-family:Georgia,serif;font-style:italic;color:#E9C46A;font-size:24px}
+.bn-pv b{font-family:var(--serif);font-size:40px;line-height:1;letter-spacing:-.02em}
+.bn-pv p{font-size:13.5px;opacity:.9;margin-top:6px}
+.bn-pv span{align-self:flex-start;margin-top:12px;background:#E9C46A;color:#6E0D19;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px}
+@media (max-width:800px){.bn{grid-template-columns:1fr}}
+.x{width:36px;height:36px;border-radius:50%;background:var(--cream2);font-size:16px}
+.prog{position:fixed;inset:0;background:rgba(255,255,255,.85);display:none;place-items:center;z-index:60;font-weight:700;text-align:center}
+.prog.open{display:grid}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;z-index:70}
+.toast.show{opacity:1}
+@media (max-width:640px){.brand div{display:none}.pend{display:none}header .btn{padding:10px 14px;font-size:13.5px}.mod-f .btn{padding:10px 12px;font-size:13.5px}.mod-b{grid-template-columns:1fr}.photo .pv{width:100%;height:240px}.item{grid-template-columns:56px 1fr}.item img{width:56px;height:56px}.acts{grid-column:1/-1;justify-content:flex-end}.tools input{width:100%}.login .row,.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="assets/img/icon-192.png" alt=""><div>BWI Studio 3D<small>Área administrativa</small></div></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="pend" id="pend"></span>
+      <button class="btn b-green" id="publish" disabled>Publicar no site</button>
+      <button class="btn b-ghost" id="logout" style="display:none">Sair</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Login -->
+  <section class="card login" id="loginBox">
+    <h1>Entrar</h1>
+    <p class="sub">Para salvar as alterações direto no site, use a chave de acesso do GitHub.</p>
+    <label for="tk">Chave de acesso (token do GitHub)</label>
+    <input id="tk" type="password" placeholder="github_pat_..." autocomplete="off">
+    <div class="row">
+      <div><label for="rp">Repositório</label><input id="rp" value="bwiartigosdefesta-cell/studio3dbwi"></div>
+      <div><label for="br">Branch</label><input id="br" value="main"></div>
+    </div>
+    <button class="btn b-dark" id="enter" style="margin-top:18px;width:100%">Entrar</button>
+    <div class="msg" id="loginMsg"></div>
+    <details class="help"><summary>Como criar a chave de acesso (uma vez só)</summary>
+      <ol>
+        <li>No GitHub, clique na sua foto (canto superior direito) › <b>Settings</b>.</li>
+        <li>No fim do menu da esquerda: <b>Developer settings</b> › <b>Personal access tokens</b> › <b>Fine-grained tokens</b> › <b>Generate new token</b>.</li>
+        <li>Nome: "Site BWI". Validade: a maior possível.</li>
+        <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e marque <b>studio3dbwi</b>.</li>
+        <li>Em <b>Permissions › Repository permissions</b>, coloque <b>Contents</b> em <b>Read and write</b>.</li>
+        <li>Clique em <b>Generate token</b>, copie o código e cole aqui. Ele fica salvo só neste navegador.</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- Painel -->
+  <section id="panel" style="display:none">
+    <h1>Produtos</h1>
+    <p class="sub">Edite, adicione ou remova peças. Quando terminar, clique em <b>Publicar no site</b>: as mudanças aparecem em 1 a 2 minutos.</p>
+    <div class="toolbar">
+      <div class="tabs" id="tabs"></div>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Buscar produto...">
+        <button class="btn b-dark" id="newBtn">+ Novo produto</button>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+
+<!-- Editor -->
+<div class="ov" id="ov">
+  <div class="mod">
+    <div class="mod-h"><h2 id="mTitle">Editar produto</h2><button class="x" id="mClose" aria-label="Fechar">✕</button></div>
+    <div class="mod-b">
+      <div class="photo">
+        <div class="pv" id="pv">Toque para escolher a foto</div>
+        <input type="file" id="pf" accept="image/*">
+        <button class="btn b-ghost" id="pfBtn" type="button">Trocar foto</button>
+        <label class="chk" style="font-size:12.5px"><input type="checkbox" id="pSq" checked> Centralizar em fundo branco quadrado</label>
+      </div>
+      <div>
+        <div class="f"><label for="fNome">Nome</label><input id="fNome"></div>
+        <div class="f"><label for="fDesc">Descrição curta</label><textarea id="fDesc"></textarea></div>
+        <div class="two">
+          <div class="f"><label for="fPrice">Preço (R$) <em>vazio = consulte</em></label><input id="fPrice" inputmode="decimal" placeholder="Ex.: 39,90"></div>
+          <div class="f"><label for="fFlag">Selo <em>opcional</em></label><input id="fFlag" placeholder="Novidade, Mais pedido..." list="flags"></div>
+        </div>
+        <datalist id="flags"><option>Novidade</option><option>Mais pedido</option><option>Destaque</option><option>Para presentear</option><option>Favorito</option></datalist>
+        <div class="two">
+          <div class="f"><label for="fCat">Catálogo</label><select id="fCat"></select></div>
+          <div class="f"><label for="fGrupo">Categoria</label><select id="fGrupo"></select></div>
+        </div>
+        <label class="chk" id="miniRow"><input type="checkbox" id="fMini"> Faz parte da promoção das miniaturas (R$ 18 a partir de 3)</label>
+        <div class="f"><label>Opções de cor <em>deixe sem marcar se a peça é colorida</em></label><div class="cores" id="fCores"></div></div>
+      </div>
+    </div>
+    <div class="mod-f">
+      <button class="btn b-red" id="mDel">Excluir produto</button>
+      <div style="display:flex;gap:8px"><button class="btn b-ghost" id="mCancel">Cancelar</button><button class="btn b-dark" id="mSave">Salvar</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="prog" id="prog"><div id="progTxt">Publicando…</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const CAT_NOMES={natal:"🎄 Natal",presentes:"🎁 Presentes",sens:"🧩 Sensoriais"};
+let CFG={}, DATA=null, SHA=null, cat="natal", editing=null, pendingImgs={}, dirty=false, newPhoto=null;
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),2600);}
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
+
+// ===== GitHub API =====
+const api=(path,opt={})=>fetch(`https://api.github.com/repos/${CFG.repo}/${path}`,{...opt,headers:{"Authorization":"Bearer "+CFG.token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opt.headers||{})}});
+const b64enc=str=>{const b=new TextEncoder().encode(str);let s="";for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s);};
+const b64dec=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g,"")),c=>c.charCodeAt(0)));
+async function getFile(path){const r=await api(`contents/${path}?ref=${encodeURIComponent(CFG.branch)}&t=${Date.now()}`);if(r.status===404)return null;if(!r.ok)throw r;return r.json();}
+async function putFile(path,b64,msg,sha){const r=await api(`contents/${path}`,{method:"PUT",body:JSON.stringify({message:msg,content:b64,branch:CFG.branch,...(sha?{sha}:{})})});if(!r.ok)throw r;return r.json();}
+
+async function enter(){
+  CFG={token:$("#tk").value.trim(),repo:$("#rp").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\/$/,""),branch:$("#br").value.trim()||"main"};
+  const m=$("#loginMsg"); m.className="msg";
+  if(!CFG.token){m.className="msg err";m.textContent="Cole a chave de acesso.";return;}
+  $("#enter").disabled=true;$("#enter").textContent="Conectando…";
+  try{
+    const f=await getFile("produtos.json");
+    if(f){SHA=f.sha;DATA=JSON.parse(b64dec(f.content));}
+    else{const r=await fetch("produtos.json?v="+Date.now());DATA=await r.json();SHA=null;}
+    store("bwi-admin",CFG);
+    const draft=load("bwi-admin-draft",null);
+    if(draft&&draft.baseSha===SHA&&confirm("Existem alterações não publicadas salvas neste navegador. Deseja continuar de onde parou?")){DATA=draft.data;pendingImgs=draft.imgs||{};dirty=true;}
+    showPanel();
+  }catch(e){
+    m.className="msg err";
+    m.textContent=(e&&e.status===401)?"Chave inválida ou expirada. Gere uma nova no GitHub.":(e&&e.status===404)?"Repositório não encontrado ou a chave não tem acesso a ele.":"Não foi possível conectar. Verifique a chave e o nome do repositório.";
+  }
+  $("#enter").disabled=false;$("#enter").textContent="Entrar";
+}
+function showPanel(){$("#loginBox").style.display="none";$("#panel").style.display="";$("#logout").style.display="";renderTabs();renderList();markDirty(dirty);}
+function markDirty(v){dirty=v;$("#publish").disabled=!v;$("#pend").textContent=v?"Alterações não publicadas":"";if(v)store("bwi-admin-draft",{baseSha:SHA,data:DATA,imgs:pendingImgs});}
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
+
+// ===== Lista =====
+function renderTabs(){
+  const ord=DATA.ordemCatalogos||Object.keys(DATA.catalogos);
+  $("#tabs").innerHTML=`<button class="tab ${cat==="__banner"?"on":""}" data-k="__banner">🖼️ Banner</button>`+ord.map(k=>`<button class="tab ${k===cat?"on":""}" data-k="${k}">${CAT_NOMES[k]||k} <small>(${DATA.catalogos[k].itens.length})</small></button>`).join("");
+  $(".tools").style.display=cat==="__banner"?"none":"";
+}
+$("#tabs").onclick=e=>{const b=e.target.closest("[data-k]");if(b){cat=b.dataset.k;renderTabs();renderList();}};
+$("#q").oninput=renderList;
+const imgSrc=i=>pendingImgs[i.img]||("assets/img/"+i.img);
+function renderList(){
+  if(cat==="__banner") return renderBanner();
+  $("#list").onclick=listClick;
+  const t=$("#q").value.trim().toLowerCase(), C=DATA.catalogos[cat];
+  const items=C.itens.map((i,n)=>({i,n})).filter(({i})=>!t||(i.nome+" "+i.desc+" "+i.id).toLowerCase().includes(t));
+  $("#list").innerHTML=items.length?items.map(({i,n})=>`
+    <div class="item">
+      <img src="${imgSrc(i)}" alt="" loading="lazy" onerror="this.style.opacity=.2">
+      <div><b>${esc(i.nome)} ${i._new?'<span class="tag new">novo</span>':i._edit?'<span class="tag edit">editado</span>':""}</b>
+        <div class="meta"><span class="price">${i.price!=null?brl(i.price):"Consulte o valor"}</span><span>${esc(i.grupo)}</span>${i.flag?`<span class="tag">${esc(i.flag)}</span>`:""}${i.mini?'<span class="tag">promo miniaturas</span>':""}${i.cores?`<span>${i.cores.length} ${i.cores.length>1?"cores":"cor"}</span>`:""}<span>${i.id}</span></div></div>
+      <div class="acts">
+        <button class="ic" data-up="${n}" title="Subir" ${n===0?"disabled":""}>↑</button>
+        <button class="ic" data-down="${n}" title="Descer" ${n===C.itens.length-1?"disabled":""}>↓</button>
+        <button class="ic" data-edit="${n}" title="Editar">✎</button>
+      </div>
+    </div>`).join(""):`<div class="empty">Nenhum produto encontrado.</div>`;
+}
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const listClick=e=>{
+  const C=DATA.catalogos[cat].itens, u=e.target.closest("[data-up]"), d=e.target.closest("[data-down]"), ed=e.target.closest("[data-edit]");
+  if(u){const n=+u.dataset.up;[C[n-1],C[n]]=[C[n],C[n-1]];markDirty(true);renderList();}
+  if(d){const n=+d.dataset.down;[C[n+1],C[n]]=[C[n],C[n+1]];markDirty(true);renderList();}
+  if(ed) openEditor(cat,+ed.dataset.edit);
+};
+
+// ===== Editor =====
+function fillGrupos(k,sel){const gs=(DATA.catalogos[k].grupos||[]).filter(g=>g!=="Todos");$("#fGrupo").innerHTML=gs.map(g=>`<option ${g===sel?"selected":""}>${esc(g)}</option>`).join("")+`<option value="__novo">+ Nova categoria…</option>`;}
+$("#fGrupo").onchange=()=>{if($("#fGrupo").value==="__novo"){const g=prompt("Nome da nova categoria:");const k=$("#fCat").value;if(g&&g.trim()){DATA.catalogos[k].grupos.push(g.trim());fillGrupos(k,g.trim());}else fillGrupos(k);}};
+$("#fCat").onchange=()=>{fillGrupos($("#fCat").value);$("#miniRow").style.display=$("#fCat").value==="natal"?"":"none";};
+function openEditor(k,n){
+  const isNew=n==null, i=isNew?{nome:"",desc:"",price:null,grupo:"",img:"",cores:null}:DATA.catalogos[k].itens[n];
+  editing={k,n}; newPhoto=null;
+  $("#mTitle").textContent=isNew?"Novo produto":"Editar produto";
+  $("#fNome").value=i.nome; $("#fDesc").value=i.desc||""; $("#fPrice").value=i.price!=null?String(i.price).replace(".",","):""; $("#fFlag").value=i.flag||"";
+  $("#fCat").innerHTML=(DATA.ordemCatalogos||Object.keys(DATA.catalogos)).map(c=>`<option value="${c}" ${c===k?"selected":""}>${CAT_NOMES[c]||c}</option>`).join("");
+  fillGrupos(k,i.grupo); $("#fMini").checked=!!i.mini; $("#miniRow").style.display=k==="natal"?"":"none";
+  const sel=new Set(i.cores||[]);
+  $("#fCores").innerHTML=Object.entries(DATA.paleta||{}).map(([c,hex])=>`<span class="cor ${sel.has(c)?"on":""}" data-c="${esc(c)}"><i style="background:${hex}"></i>${esc(c)}</span>`).join("");
+  $("#pv").innerHTML=i.img?`<img src="${imgSrc(i)}" alt="">`:"Toque para escolher a foto";
+  $("#mDel").style.display=isNew?"none":"";
+  $("#ov").classList.add("open");
+}
+$("#fCores").onclick=e=>{const c=e.target.closest("[data-c]");if(c)c.classList.toggle("on");};
+$("#newBtn").onclick=()=>openEditor(cat,null);
+const closeEd=()=>$("#ov").classList.remove("open");
+$("#mClose").onclick=closeEd;$("#mCancel").onclick=closeEd;
+$("#pv").onclick=()=>$("#pf").click();$("#pfBtn").onclick=()=>$("#pf").click();
+$("#pf").onchange=async()=>{const f=$("#pf").files[0];if(!f)return;newPhoto=await prepPhoto(f,$("#pSq").checked);$("#pv").innerHTML=`<img src="${newPhoto}" alt="">`;$("#pf").value="";};
+function prepPhoto(file,square,MAX){return new Promise(res=>{const im=new Image();im.onload=()=>{
+  const M=MAX||900;let w=im.width,h=im.height,c=document.createElement("canvas"),x=c.getContext("2d");
+  if(square){const S=Math.min(M,Math.round(Math.max(w,h)*1.12));c.width=c.height=S;x.fillStyle="#fff";x.fillRect(0,0,S,S);const r=Math.min(S*.89/w,S*.89/h);x.drawImage(im,(S-w*r)/2,(S-h*r)/2,w*r,h*r);}
+  else{const r=Math.min(1,M/Math.max(w,h));c.width=Math.round(w*r);c.height=Math.round(h*r);x.drawImage(im,0,0,c.width,c.height);}
+  res(c.toDataURL("image/jpeg",.86));};im.src=URL.createObjectURL(file);});}
+const slug=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"produto";
+function nextId(k){const pre={natal:"n",presentes:"p",sens:"S"}[k]||"x";let max=0;Object.values(DATA.catalogos).forEach(c=>c.itens.forEach(i=>{const m=String(i.id).match(/^([a-zA-Z]+)(\d+)$/);if(m&&m[1]===pre)max=Math.max(max,+m[2]);}));return pre+String(max+1).padStart(2,"0");}
+$("#mSave").onclick=()=>{
+  const nome=$("#fNome").value.trim(); if(!nome) return toast("Preencha o nome");
+  const {k,n}=editing, isNew=n==null, dk=$("#fCat").value;
+  if(isNew&&!newPhoto) return toast("Escolha uma foto");
+  const pr=$("#fPrice").value.trim().replace(/[R$\s]/g,"").replace(/\.(?=\d{3})/g,"").replace(",",".");
+  if(pr&&isNaN(+pr)) return toast("Preço inválido");
+  const it=isNew?{id:nextId(dk),_new:true}:DATA.catalogos[k].itens[n];
+  it.nome=nome; it.desc=$("#fDesc").value.trim(); it.price=pr?Math.round(+pr*100)/100:null; it.grupo=$("#fGrupo").value==="__novo"?"":$("#fGrupo").value;
+  const fl=$("#fFlag").value.trim(); if(fl) it.flag=fl; else delete it.flag;
+  if(dk==="natal"&&$("#fMini").checked) it.mini=true; else delete it.mini;
+  const cs=[...document.querySelectorAll("#fCores .cor.on")].map(e=>e.dataset.c); if(cs.length) it.cores=cs; else delete it.cores;
+  if(newPhoto){const fn=`u-${slug(nome)}-${Date.now().toString(36)}.jpg`; pendingImgs[fn]=newPhoto; it.img=fn;}
+  if(!isNew) it._edit=true;
+  if(isNew) DATA.catalogos[dk].itens.unshift(it);
+  else if(dk!==k){DATA.catalogos[k].itens.splice(n,1);DATA.catalogos[dk].itens.unshift(it);}
+  cat=dk; closeEd(); markDirty(true); renderTabs(); renderList(); toast("Salvo. Lembre de publicar.");
+};
+$("#mDel").onclick=()=>{const {k,n}=editing,i=DATA.catalogos[k].itens[n];if(!confirm(`Excluir "${i.nome}" do catálogo?`))return;DATA.catalogos[k].itens.splice(n,1);closeEd();markDirty(true);renderTabs();renderList();toast("Produto excluído. Lembre de publicar.");};
+
+// ===== Banners da capa (carrossel) =====
+const BN_NOVO=()=>({imagem:"",chamada:"",destaque:"",titulo:"Novo banner",texto:"",botao:"Ver catálogo",botaoCatalogo:"natal"});
+function bnPrev(b){return `${b.chamada?`<small>${esc(b.chamada)}</small>`:""}${b.destaque?`<em>${esc(b.destaque)}</em>`:""}<b>${esc(b.titulo)}</b>${b.texto?`<p>${esc(b.texto)}</p>`:""}${b.botao?`<span>${esc(b.botao)} →</span>`:""}`;}
+function bnBg(b){const src=b.imagem?(pendingImgs[b.imagem]||("assets/img/"+b.imagem)):"";return `linear-gradient(180deg,rgba(60,6,12,.3),rgba(52,5,11,.9))${src?`,url('${src}')`:""}`;}
+function renderBanner(){
+  if(!Array.isArray(DATA.banners)){ const old=DATA.banner; DATA.banners=old?[old]:[]; if(old&&old.faixa&&!DATA.faixa) DATA.faixa=old.faixa; delete DATA.banner; DATA.banners.forEach(b=>delete b.faixa); }
+  if(!DATA.faixa) DATA.faixa=[];
+  const L=DATA.banners, ord=DATA.ordemCatalogos||Object.keys(DATA.catalogos);
+  $("#list").innerHTML=`<p class="hint" style="margin:-4px 0 4px">Os banners passam sozinhos na capa a cada 7 segundos, na ordem abaixo. Com um banner só, ele fica parado.</p>`+
+  L.map((b,n)=>`<div class="card bn" data-n="${n}">
+    <div>
+      <div class="bn-top"><b>Banner ${n+1}</b><div class="acts">
+        <button class="ic" data-bup="${n}" ${n===0?"disabled":""} title="Subir">↑</button>
+        <button class="ic" data-bdown="${n}" ${n===L.length-1?"disabled":""} title="Descer">↓</button>
+        <button class="ic" data-bdel="${n}" title="Excluir banner" style="color:var(--red)">🗑</button></div></div>
+      <div class="bn-pv" style="background-image:${bnBg(b)}">${bnPrev(b)}</div>
+      <button class="btn b-ghost" data-bfoto="${n}" type="button" style="margin-top:10px;width:100%">${b.imagem?"Trocar imagem":"Escolher imagem"}</button>
+    </div>
+    <div class="bn-f">
+      <div class="f"><label>Chamada pequena <em>ex.: Encomendas abertas</em></label><input data-b="chamada" value="${esc(b.chamada)}"></div>
+      <div class="two"><div class="f"><label>Destaque em itálico <em>ex.: Coleção</em></label><input data-b="destaque" value="${esc(b.destaque)}"></div>
+      <div class="f"><label>Título grande</label><input data-b="titulo" value="${esc(b.titulo)}"></div></div>
+      <div class="f"><label>Texto <em>opcional</em></label><textarea data-b="texto">${esc(b.texto)}</textarea></div>
+      <div class="two"><div class="f"><label>Texto do botão <em>vazio = sem botão</em></label><input data-b="botao" value="${esc(b.botao)}"></div>
+      <div class="f"><label>O botão abre</label><select data-b="botaoCatalogo">${ord.map(k=>`<option value="${k}" ${k===b.botaoCatalogo?"selected":""}>${CAT_NOMES[k]||k}</option>`).join("")}</select></div></div>
+    </div></div>`).join("")+
+  `<button class="btn b-dark" id="bnAdd" style="align-self:flex-start">+ Adicionar banner</button>
+  <div class="card"><div class="f" style="margin:0"><label>Frases da faixa verde (embaixo da capa) <em>uma por linha</em></label><textarea id="bnFaixaTxt" rows="5">${esc(DATA.faixa.join("\n"))}</textarea></div></div>
+  <input type="file" id="bnFile" accept="image/*" style="display:none">`;
+  let alvo=null;
+  $("#bnAdd").onclick=()=>{L.push(BN_NOVO());markDirty(true);renderBanner();toast("Banner adicionado: escolha a imagem");};
+  $("#bnFaixaTxt").oninput=e=>{DATA.faixa=e.target.value.split("\n").map(x=>x.trim()).filter(Boolean);markDirty(true);};
+  $("#bnFile").onchange=async()=>{const f=$("#bnFile").files[0];if(!f||alvo==null)return;const d=await prepPhoto(f,false,1800);const fn=`banner-${Date.now().toString(36)}.jpg`;pendingImgs[fn]=d;L[alvo].imagem=fn;markDirty(true);renderBanner();};
+  $("#list").querySelectorAll(".bn").forEach(card=>{const n=+card.dataset.n;
+    card.querySelectorAll("[data-b]").forEach(el=>el.addEventListener("input",()=>{L[n][el.dataset.b]=el.value;markDirty(true);card.querySelector(".bn-pv").innerHTML=bnPrev(L[n]);}));
+  });
+  $("#list").onclick=e=>{
+    const f=e.target.closest("[data-bfoto]"),u=e.target.closest("[data-bup]"),d=e.target.closest("[data-bdown]"),x=e.target.closest("[data-bdel]");
+    if(f){alvo=+f.dataset.bfoto;$("#bnFile").click();}
+    if(u){const n=+u.dataset.bup;[L[n-1],L[n]]=[L[n],L[n-1]];markDirty(true);renderBanner();}
+    if(d){const n=+d.dataset.bdown;[L[n+1],L[n]]=[L[n],L[n+1]];markDirty(true);renderBanner();}
+    if(x){if(L.length===1)return toast("O site precisa de pelo menos um banner");if(confirm("Excluir este banner?")){L.splice(+x.dataset.bdel,1);markDirty(true);renderBanner();}}
+  };
+}
+// ===== Publicar =====
+$("#publish").onclick=async()=>{
+  if(Array.isArray(DATA.banners)&&DATA.banners.some(b=>!b.imagem)){cat="__banner";renderTabs();renderList();return alert("Algum banner está sem imagem. Escolha a imagem ou exclua o banner antes de publicar.");}
+  const P=$("#prog"),T=$("#progTxt"); P.classList.add("open");
+  try{
+    const names=Object.keys(pendingImgs); let n=0;
+    for(const fn of names){T.textContent=`Enviando fotos… (${++n} de ${names.length})`;
+      await putFile("assets/img/"+fn,pendingImgs[fn].split(",")[1],"Admin: foto "+fn);}
+    T.textContent="Salvando produtos…";
+    const clean=JSON.parse(JSON.stringify(DATA)); clean.atualizado=new Date().toISOString();
+    Object.values(clean.catalogos).forEach(c=>c.itens.forEach(i=>{delete i._new;delete i._edit;}));
+    const body=b64enc(JSON.stringify(clean,null,1));
+    let res;
+    try{res=await putFile("produtos.json",body,"Admin: atualiza produtos",SHA);}
+    catch(e){if(e.status===409||e.status===422){const f=await getFile("produtos.json");res=await putFile("produtos.json",body,"Admin: atualiza produtos",f&&f.sha);}else throw e;}
+    SHA=res.content.sha; DATA=clean; pendingImgs={};
+    Object.values(DATA.catalogos).forEach(c=>c.itens.forEach(i=>{delete i._new;delete i._edit;}));
+    markDirty(false); try{localStorage.removeItem("bwi-admin-draft")}catch(_){}
+    renderTabs(); renderList(); P.classList.remove("open");
+    toast("Publicado! O site atualiza em 1 a 2 minutos.");
+  }catch(e){
+    P.classList.remove("open");
+    alert((e&&e.status===401)?"A chave de acesso expirou ou é inválida. Saia e entre com uma nova.":(e&&e.status===403)?"A chave não tem permissão de escrita (Contents: Read and write).":"Não foi possível publicar. Verifique a internet e tente de novo.\nSuas alterações continuam salvas neste navegador.");
+  }
+};
+$("#logout").onclick=()=>{if(dirty&&!confirm("Há alterações não publicadas. Sair mesmo assim?"))return;try{localStorage.removeItem("bwi-admin")}catch(_){}location.reload();};
+$("#enter").onclick=enter; $("#tk").onkeydown=e=>{if(e.key==="Enter")enter();};
+
+// Preenche login salvo
+const saved=load("bwi-admin",null);
+if(saved){$("#tk").value=saved.token||"";$("#rp").value=saved.repo||$("#rp").value;$("#br").value=saved.branch||"main";enter();}
+</script>
+</body>
+</html>

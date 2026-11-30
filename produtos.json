@@ -1,0 +1,1035 @@
+{
+ "atualizado": "2026-11-30T13:50:21.805Z",
+ "ordemCatalogos": [
+  "natal",
+  "presentes",
+  "sens"
+ ],
+ "catalogos": {
+  "natal": {
+   "titulo": "Coleção de <em>Natal</em>",
+   "intro": "<div class=\"promo-txt\"><small>Promoção • Miniaturas com textura de tricô</small><div class=\"promo-prices\"><div><b>R$ 20</b><span>cada unidade</span></div><i></i><div><b class=\"g\">R$ 18</b><span>cada, levando 3 ou mais</span></div></div><p><span class=\"gift\">🎁</span><span>Na compra de <strong>5 miniaturas</strong>, ganhe uma bandeja. O desconto entra sozinho no seu pedido.</span></p></div><button class=\"promo-img\" id=\"promoZoom\" aria-label=\"Ver cartaz da Coleção de Natal\"><img src=\"assets/img/n-colecao-trico-promo.jpg\" alt=\"Cartaz da Coleção de Natal\"><span>Ver cartaz</span></button>",
+   "nota": "Valores por unidade. Peças “consulte o valor” variam conforme tamanho e cores. Fale com a gente.",
+   "grupos": [
+    "Todos",
+    "Miniaturas tricô",
+    "Decoração natalina"
+   ],
+   "itens": [
+    {
+     "id": "n04",
+     "nome": "Papai Noel",
+     "grupo": "Miniaturas tricô",
+     "desc": "Miniatura com textura de tricô",
+     "price": 20,
+     "mini": true,
+     "img": "n4-papai-noel.jpg",
+     "flag": "Mais pedido"
+    },
+    {
+     "id": "n01",
+     "nome": "Pinguim de Natal",
+     "grupo": "Miniaturas tricô",
+     "desc": "Miniatura com textura de tricô",
+     "price": 20,
+     "mini": true,
+     "img": "n4-pinguim.jpg",
+     "flag": "Mais pedido"
+    },
+    {
+     "id": "n02",
+     "nome": "Boneco de Neve",
+     "grupo": "Miniaturas tricô",
+     "desc": "Miniatura com gorro e cachecol",
+     "price": 20,
+     "mini": true,
+     "img": "n4-boneco-neve.jpg"
+    },
+    {
+     "id": "n24",
+     "nome": "Cachorrinho de Natal",
+     "grupo": "Miniaturas tricô",
+     "desc": "Miniatura com gorro de Natal",
+     "price": 20,
+     "mini": true,
+     "img": "n4-cachorrinho.jpg",
+     "flag": "Novidade"
+    },
+    {
+     "id": "n25",
+     "nome": "Gatinho de Natal",
+     "grupo": "Miniaturas tricô",
+     "desc": "Miniatura com gorro de Natal",
+     "price": 20,
+     "mini": true,
+     "img": "n4-gatinho.jpg",
+     "flag": "Novidade"
+    },
+    {
+     "id": "n05",
+     "nome": "Ursinho de Natal",
+     "grupo": "Miniaturas tricô",
+     "desc": "Miniatura com gorro de Natal",
+     "price": 20,
+     "mini": true,
+     "img": "n4-ursinho.jpg"
+    },
+    {
+     "id": "n06",
+     "nome": "Biscoito de Natal",
+     "grupo": "Miniaturas tricô",
+     "desc": "Miniatura com textura de tricô",
+     "price": 20,
+     "mini": true,
+     "img": "n4-biscoito.jpg"
+    },
+    {
+     "id": "n26",
+     "nome": "Rena de Natal",
+     "grupo": "Miniaturas tricô",
+     "desc": "Miniatura com textura de tricô",
+     "price": 20,
+     "mini": true,
+     "img": "n4-rena.jpg",
+     "flag": "Novidade"
+    },
+    {
+     "id": "n03",
+     "nome": "Árvore de Natal",
+     "grupo": "Miniaturas tricô",
+     "desc": "Miniatura com textura de tricô",
+     "price": 20,
+     "mini": true,
+     "img": "n4-arvore.jpg"
+    },
+    {
+     "id": "n07",
+     "nome": "Jesus",
+     "grupo": "Decoração natalina",
+     "desc": "Textura de tricô",
+     "price": null,
+     "img": "n-jesus.jpg"
+    },
+    {
+     "id": "n08",
+     "nome": "Presépio",
+     "grupo": "Decoração natalina",
+     "desc": "Textura de tricô",
+     "price": null,
+     "img": "n-presepio.jpg"
+    },
+    {
+     "id": "n27",
+     "nome": "Presépio com estrela",
+     "grupo": "Decoração natalina",
+     "desc": "Sagrada Família sob arco com estrela • acabamento granito",
+     "price": 59.9,
+     "img": "n3-presepio-estrela.jpg",
+     "flag": "Novidade",
+     "cores": [
+      "Branco Off White",
+      "Mármore",
+      "Pérola V-silk",
+      "Dourado V-silk",
+      "Bege Caucasiano",
+      "Azul",
+      "Rosa"
+     ]
+    },
+    {
+     "id": "n30",
+     "nome": "Presépio luminária",
+     "grupo": "Decoração natalina",
+     "desc": "Gruta vazada com espaço para vela",
+     "price": 64.9,
+     "img": "n3-presepio-luminaria.jpg",
+     "flag": "Novidade",
+     "cores": [
+      "Branco Off White",
+      "Pérola V-silk",
+      "Bege Caucasiano"
+     ]
+    },
+    {
+     "id": "n28",
+     "nome": "Árvore de Natal com estrela",
+     "grupo": "Decoração natalina",
+     "desc": "Folhas em camadas, verde acetinado",
+     "price": 34.9,
+     "img": "n3-arvore-folhas.jpg",
+     "flag": "Novidade"
+    },
+    {
+     "id": "n09",
+     "nome": "Enfeite Feliz Natal",
+     "grupo": "Decoração natalina",
+     "desc": "Letreiro de mesa com floco de neve",
+     "price": 39.9,
+     "img": "n-feliz-natal.jpg",
+     "cores": [
+      "Vermelho Velvet",
+      "Vermelho V-silk",
+      "Branco Off White",
+      "Dourado V-silk",
+      "Verde Velvet"
+     ]
+    },
+    {
+     "id": "n29",
+     "nome": "Letreiro Feliz Natal",
+     "grupo": "Decoração natalina",
+     "desc": "Duas peças com flocos de neve em relevo",
+     "price": 34.9,
+     "img": "n3-feliz-natal-letreiro.jpg",
+     "cores": [
+      "Vermelho Velvet",
+      "Vermelho V-silk",
+      "Branco Off White",
+      "Dourado V-silk",
+      "Verde Velvet"
+     ]
+    },
+    {
+     "id": "n10",
+     "nome": "Calendário do Advento",
+     "grupo": "Decoração natalina",
+     "desc": "Contagem regressiva até o Natal",
+     "price": null,
+     "img": "n-calendario-advento.jpg",
+     "flag": "Novidade"
+    },
+    {
+     "id": "n11",
+     "nome": "Árvores decorativas",
+     "grupo": "Decoração natalina",
+     "desc": "Par de árvores com estrela",
+     "price": null,
+     "img": "n-arvores-decorativas.jpg"
+    },
+    {
+     "id": "n12",
+     "nome": "Renas decorativas",
+     "grupo": "Decoração natalina",
+     "desc": "Trio de renas texturizadas",
+     "price": null,
+     "img": "n-renas-decorativas.jpg"
+    },
+    {
+     "id": "n13",
+     "nome": "Bandeja vila natalina",
+     "grupo": "Decoração natalina",
+     "desc": "Bandeja com vilarejo em relevo",
+     "price": null,
+     "img": "n-bandeja-vila.jpg"
+    },
+    {
+     "id": "n14",
+     "nome": "Porta-copos floco de neve",
+     "grupo": "Decoração natalina",
+     "desc": "Conjunto com suporte",
+     "price": null,
+     "img": "n-porta-copos.jpg"
+    },
+    {
+     "id": "n15",
+     "nome": "Diorama floresta natalina",
+     "grupo": "Decoração natalina",
+     "desc": "Cervo, raposa e coelho na floresta",
+     "price": null,
+     "img": "n-diorama-floresta.jpg"
+    },
+    {
+     "id": "n16",
+     "nome": "Caixa de presente",
+     "grupo": "Decoração natalina",
+     "desc": "Caixa com textura de tricô e laço",
+     "price": null,
+     "img": "n-caixa-presente.jpg"
+    },
+    {
+     "id": "n17",
+     "nome": "Presentes decorativos",
+     "grupo": "Decoração natalina",
+     "desc": "Par de presentes vazados",
+     "price": null,
+     "img": "n-presentes-decorativos.jpg"
+    },
+    {
+     "id": "n18",
+     "nome": "Boneco de neve sentado",
+     "grupo": "Decoração natalina",
+     "desc": "Articulado, para sentar na prateleira",
+     "price": null,
+     "img": "n-boneco-neve-sentado.jpg"
+    },
+    {
+     "id": "n19",
+     "nome": "Globo vila natalina",
+     "grupo": "Decoração natalina",
+     "desc": "Globo com vilarejo iluminado",
+     "price": null,
+     "img": "n-globo-vila.jpg",
+     "flag": "Novidade"
+    },
+    {
+     "id": "n20",
+     "nome": "Árvores natalinas coloridas",
+     "grupo": "Decoração natalina",
+     "desc": "Trio de árvores com base",
+     "price": null,
+     "img": "n-arvores-coloridas.jpg"
+    },
+    {
+     "id": "n21",
+     "nome": "Renas brancas",
+     "grupo": "Decoração natalina",
+     "desc": "Trio de renas",
+     "price": null,
+     "img": "n-renas-brancas.jpg"
+    },
+    {
+     "id": "n22",
+     "nome": "Ho Ho Ho • modelo 1",
+     "grupo": "Decoração natalina",
+     "desc": "Letreiro com Papai Noel, boneco e rena",
+     "price": null,
+     "img": "n-hohoho-1.jpg"
+    },
+    {
+     "id": "n23",
+     "nome": "Ho Ho Ho • modelo 2",
+     "grupo": "Decoração natalina",
+     "desc": "Letreiro com bola, boneco e elfo",
+     "price": null,
+     "img": "n-hohoho-2.jpg"
+    }
+   ]
+  },
+  "presentes": {
+   "titulo": "Presentes <em>e decoração</em>",
+   "intro": "<span class=\"e\">🎁</span><div><b>Para presentear e decorar o ano todo.</b><br>Personagens, peças religiosas, decoração e utilidades. Cores podem ser personalizadas: é só pedir no WhatsApp.</div>",
+   "nota": "Valores por unidade. Cores e tamanhos podem variar conforme o pedido.",
+   "grupos": [
+    "Todos",
+    "Personagens",
+    "Religiosos",
+    "Decoração",
+    "Utilidades"
+   ],
+   "itens": [
+    {
+     "id": "p01",
+     "nome": "Stitch",
+     "grupo": "Personagens",
+     "desc": "Figura grande colorida • aprox. 20 cm",
+     "price": 89.9,
+     "img": "p-stitch.jpg",
+     "flag": "Destaque"
+    },
+    {
+     "id": "p12",
+     "nome": "Pernalonga Batman",
+     "grupo": "Personagens",
+     "desc": "Figura grande colorida com capa",
+     "price": 89.9,
+     "img": "p-pernalonga-batman.jpg",
+     "flag": "Novidade"
+    },
+    {
+     "id": "p02",
+     "nome": "Baby Yoda",
+     "grupo": "Personagens",
+     "desc": "Verde acetinado com manto marrom",
+     "price": 69.9,
+     "img": "p-baby-yoda.jpg"
+    },
+    {
+     "id": "p13",
+     "nome": "Groot",
+     "grupo": "Personagens",
+     "desc": "Verde acetinado, pose dançando",
+     "price": 59.9,
+     "img": "p-groot.jpg",
+     "cores": [
+      "Verde Velvet",
+      "Verde Oliva",
+      "Verde Neon",
+      "Dourado V-silk"
+     ]
+    },
+    {
+     "id": "p14",
+     "nome": "Busto Naruto",
+     "grupo": "Personagens",
+     "desc": "Filamento multicolor metálico",
+     "price": 59.9,
+     "img": "p-naruto.jpg"
+    },
+    {
+     "id": "p15",
+     "nome": "Busto Homem de Ferro",
+     "grupo": "Personagens",
+     "desc": "Cor à escolha • espaço para LED",
+     "price": 54.9,
+     "img": "p-homem-ferro.jpg",
+     "cores": [
+      "Branco Off White",
+      "Preto Velvet",
+      "Cinza Claro",
+      "Grafite",
+      "Vermelho Velvet",
+      "Azul",
+      "Verde Velvet",
+      "Rosa",
+      "Roxo",
+      "Dourado V-silk"
+     ]
+    },
+    {
+     "id": "p16",
+     "nome": "Kuromi",
+     "grupo": "Personagens",
+     "desc": "Colorida, preto, branco e rosa",
+     "price": 44.9,
+     "img": "p-kuromi.jpg"
+    },
+    {
+     "id": "p03",
+     "nome": "Hello Kitty",
+     "grupo": "Personagens",
+     "desc": "Colorida, com laço rosa",
+     "price": 39.9,
+     "img": "p-hello-kitty.jpg"
+    },
+    {
+     "id": "p04",
+     "nome": "Deadpool",
+     "grupo": "Personagens",
+     "desc": "Miniatura com base",
+     "price": 39.9,
+     "img": "p-deadpool.jpg",
+     "cores": [
+      "Branco Off White",
+      "Preto Velvet",
+      "Cinza Claro",
+      "Grafite",
+      "Vermelho Velvet",
+      "Azul",
+      "Verde Velvet",
+      "Rosa",
+      "Roxo",
+      "Dourado V-silk"
+     ]
+    },
+    {
+     "id": "p17",
+     "nome": "Busto Jesus luminária",
+     "grupo": "Religiosos",
+     "desc": "Coroa de espinhos, com luz LED interna",
+     "price": 79.9,
+     "img": "p-jesus-luminaria.jpg",
+     "flag": "Mais pedido",
+     "cores": [
+      "Branco Off White",
+      "Bege Caucasiano"
+     ]
+    },
+    {
+     "id": "p18",
+     "nome": "Busto Jesus coroa de espinhos",
+     "grupo": "Religiosos",
+     "desc": "Escultura em branco, rica em detalhes",
+     "price": 59.9,
+     "img": "p-jesus-busto.jpg",
+     "cores": [
+      "Branco Off White",
+      "Mármore",
+      "Pérola V-silk",
+      "Dourado V-silk",
+      "Bege Caucasiano",
+      "Azul",
+      "Rosa"
+     ]
+    },
+    {
+     "id": "p05",
+     "nome": "Nossa Senhora Aparecida com bandeja",
+     "grupo": "Religiosos",
+     "desc": "Porta-terço ou porta-joias • acabamento granito",
+     "price": 59.9,
+     "img": "p-aparecida-bandeja.jpg",
+     "cores": [
+      "Branco Off White",
+      "Mármore",
+      "Pérola V-silk",
+      "Dourado V-silk",
+      "Bege Caucasiano",
+      "Azul",
+      "Rosa"
+     ]
+    },
+    {
+     "id": "p06",
+     "nome": "Jesus de braços abertos",
+     "grupo": "Religiosos",
+     "desc": "Escultura em estilo facetado",
+     "price": 49.9,
+     "img": "p-jesus-bracos.jpg",
+     "cores": [
+      "Branco Off White",
+      "Mármore",
+      "Pérola V-silk",
+      "Dourado V-silk",
+      "Bege Caucasiano",
+      "Azul",
+      "Rosa"
+     ]
+    },
+    {
+     "id": "p19",
+     "nome": "Nossa Senhora com terço",
+     "grupo": "Religiosos",
+     "desc": "Manto azul, auréola e terço dourados",
+     "price": 44.9,
+     "img": "p-nossa-senhora-manto.jpg",
+     "flag": "Novidade"
+    },
+    {
+     "id": "p07",
+     "nome": "Maria com o Menino",
+     "grupo": "Religiosos",
+     "desc": "Imagem minimalista • várias cores",
+     "price": 34.9,
+     "img": "p-maria-menino.jpg",
+     "cores": [
+      "Branco Off White",
+      "Pérola V-silk",
+      "Dourado V-silk",
+      "Bege Caucasiano",
+      "Azul",
+      "Rosa"
+     ]
+    },
+    {
+     "id": "p20",
+     "nome": "Chaveiro Nossa Senhora",
+     "grupo": "Religiosos",
+     "desc": "Ótimo para lembrancinhas • preço por unidade",
+     "price": 12.9,
+     "img": "p-chaveiro-nossa-senhora.jpg"
+    },
+    {
+     "id": "p08",
+     "nome": "Marcador de página religioso",
+     "grupo": "Religiosos",
+     "desc": "Espírito Santo, Aparecida, Sagrada Família ou ECC • preço por unidade",
+     "price": 7.9,
+     "img": "p-marcadores-rose.jpg",
+     "cores": [
+      "Bege Caucasiano",
+      "Branco Off White",
+      "Dourado V-silk",
+      "Rosa",
+      "Azul",
+      "Preto Velvet"
+     ]
+    },
+    {
+     "id": "p09",
+     "nome": "Coração com rosa",
+     "grupo": "Decoração",
+     "desc": "Vermelho, verde, lilás ou rosa",
+     "price": 39.9,
+     "img": "p-coracao-rosa-cores.jpg",
+     "flag": "Para presentear",
+     "cores": [
+      "Vermelho Velvet",
+      "Vermelho V-silk",
+      "Rosa",
+      "Rosa Púrpura",
+      "Roxo",
+      "Verde Tiffany",
+      "Bege Caucasiano",
+      "Branco Off White"
+     ]
+    },
+    {
+     "id": "p21",
+     "nome": "Caixinha coração tricô",
+     "grupo": "Decoração",
+     "desc": "Com tampa e rosa em relevo • várias cores",
+     "price": 29.9,
+     "img": "p-caixa-coracao-vermelha.jpg",
+     "flag": "Para presentear",
+     "cores": [
+      "Vermelho Velvet",
+      "Vermelho V-silk",
+      "Rosa",
+      "Rosa Púrpura",
+      "Roxo",
+      "Verde Tiffany",
+      "Bege Caucasiano",
+      "Branco Off White"
+     ]
+    },
+    {
+     "id": "p22",
+     "nome": "Mãe e bebê",
+     "grupo": "Decoração",
+     "desc": "Silhueta de mesa com flores • várias cores",
+     "price": 39.9,
+     "img": "p-mae-bebe.jpg",
+     "cores": [
+      "Branco Off White",
+      "Preto Velvet",
+      "Cinza Claro",
+      "Grafite",
+      "Vermelho Velvet",
+      "Azul",
+      "Verde Velvet",
+      "Rosa",
+      "Roxo",
+      "Dourado V-silk"
+     ]
+    },
+    {
+     "id": "p11",
+     "nome": "Farol com bandeja",
+     "grupo": "Decoração",
+     "desc": "Decorativo ou torre de dados para jogos",
+     "price": 54.9,
+     "img": "p-farol.jpg",
+     "cores": [
+      "Branco Off White",
+      "Mármore",
+      "Cinza Claro",
+      "Azul",
+      "Preto Velvet",
+      "Bege Caucasiano"
+     ]
+    },
+    {
+     "id": "p10",
+     "nome": "Vaso geométrico",
+     "grupo": "Decoração",
+     "desc": "Filamento furta-cor com efeito metálico",
+     "price": 44.9,
+     "img": "p-vaso-geometrico.jpg",
+     "cores": [
+      "Dourado V-silk",
+      "Inox V-silk",
+      "Vermelho V-silk",
+      "Pérola V-silk",
+      "Preto Velvet"
+     ]
+    },
+    {
+     "id": "p23",
+     "nome": "Vaso trama",
+     "grupo": "Decoração",
+     "desc": "Textura vazada em diagonal • várias cores",
+     "price": 34.9,
+     "img": "p-vaso-trama.jpg",
+     "cores": [
+      "Branco Off White",
+      "Preto Velvet",
+      "Cinza Claro",
+      "Grafite",
+      "Vermelho Velvet",
+      "Azul",
+      "Verde Velvet",
+      "Rosa",
+      "Roxo",
+      "Dourado V-silk"
+     ]
+    },
+    {
+     "id": "p24",
+     "nome": "Cachepô monstrinho",
+     "grupo": "Decoração",
+     "desc": "Para suculentas ou porta-lápis",
+     "price": 29.9,
+     "img": "p-cachepo-monstrinho.jpg",
+     "cores": [
+      "Branco Off White",
+      "Preto Velvet",
+      "Cinza Claro",
+      "Grafite",
+      "Vermelho Velvet",
+      "Azul",
+      "Verde Velvet",
+      "Rosa",
+      "Roxo",
+      "Dourado V-silk"
+     ]
+    },
+    {
+     "id": "p25",
+     "nome": "Cachepô carinha",
+     "grupo": "Decoração",
+     "desc": "Com perninhas e sorriso",
+     "price": 27.9,
+     "img": "p-cachepo-carinha.jpg",
+     "cores": [
+      "Branco Off White",
+      "Preto Velvet",
+      "Cinza Claro",
+      "Grafite",
+      "Vermelho Velvet",
+      "Azul",
+      "Verde Velvet",
+      "Rosa",
+      "Roxo",
+      "Dourado V-silk"
+     ]
+    },
+    {
+     "id": "p26",
+     "nome": "Fantasminha",
+     "grupo": "Decoração",
+     "desc": "Decoração divertida para Halloween",
+     "price": 24.9,
+     "img": "p-fantasma.jpg",
+     "cores": [
+      "Preto Velvet",
+      "Branco Off White",
+      "Grafite",
+      "Laranja",
+      "Roxo"
+     ]
+    },
+    {
+     "id": "p27",
+     "nome": "Barquinho",
+     "grupo": "Decoração",
+     "desc": "Miniatura decorativa • várias cores",
+     "price": 14.9,
+     "img": "p-barquinho.jpg",
+     "cores": [
+      "Branco Off White",
+      "Preto Velvet",
+      "Cinza Claro",
+      "Grafite",
+      "Vermelho Velvet",
+      "Azul",
+      "Verde Velvet",
+      "Rosa",
+      "Roxo",
+      "Dourado V-silk"
+     ]
+    },
+    {
+     "id": "p28",
+     "nome": "Caixa livro",
+     "grupo": "Utilidades",
+     "desc": "Porta-objetos em formato de livro",
+     "price": 49.9,
+     "img": "p-caixa-livro.jpg"
+    },
+    {
+     "id": "p29",
+     "nome": "Baú porta-joias",
+     "grupo": "Utilidades",
+     "desc": "Com dobradiça e trava",
+     "price": 34.9,
+     "img": "p-bau-porta-joias.jpg",
+     "cores": [
+      "Branco Off White",
+      "Mármore",
+      "Preto Velvet",
+      "Rosa",
+      "Azul",
+      "Dourado V-silk"
+     ]
+    },
+    {
+     "id": "p30",
+     "nome": "Caixa caixão",
+     "grupo": "Utilidades",
+     "desc": "Porta-objetos estilo gótico com tampa",
+     "price": 34.9,
+     "img": "p-caixa-caixao.jpg",
+     "cores": [
+      "Preto Velvet",
+      "Grafite",
+      "Vermelho Velvet",
+      "Roxo"
+     ]
+    },
+    {
+     "id": "p31",
+     "nome": "Organizador de mesa",
+     "grupo": "Utilidades",
+     "desc": "5 nichos em cruz com base inclinada",
+     "price": 44.9,
+     "img": "p-organizador-cruz.jpg",
+     "cores": [
+      "Branco Off White",
+      "Preto Velvet",
+      "Cinza Claro",
+      "Grafite",
+      "Vermelho Velvet",
+      "Azul",
+      "Verde Velvet",
+      "Rosa",
+      "Roxo",
+      "Dourado V-silk"
+     ]
+    },
+    {
+     "id": "p32",
+     "nome": "Suporte para celular",
+     "grupo": "Utilidades",
+     "desc": "Dobrável, cor à escolha",
+     "price": 14.9,
+     "img": "p-suporte-celular.jpg",
+     "cores": [
+      "Branco Off White",
+      "Preto Velvet",
+      "Cinza Claro",
+      "Grafite",
+      "Vermelho Velvet",
+      "Azul",
+      "Verde Velvet",
+      "Rosa",
+      "Roxo",
+      "Dourado V-silk"
+     ]
+    }
+   ]
+  },
+  "sens": {
+   "titulo": "Sensoriais <em>em 3D</em>",
+   "intro": "<span class=\"e\">🧩</span><div><b>Pequenos movimentos, muitas descobertas.</b><br>Peças para explorar, brincar e acompanhar a rotina. Para pedir, informe o código e a quantidade.</div>",
+   "nota": "Valores por unidade. Consulte condições para quantidade.",
+   "grupos": [
+    "Todos",
+    "Organização e rotina",
+    "Fidgets e articulados",
+    "Peças especiais"
+   ],
+   "itens": [
+    {
+     "id": "S01",
+     "nome": "Checklist Pequeno",
+     "grupo": "Organização e rotina",
+     "desc": "6 marcadores deslizantes",
+     "price": 4,
+     "img": "s-checklists.jpg"
+    },
+    {
+     "id": "S02",
+     "nome": "Checklist Médio",
+     "grupo": "Organização e rotina",
+     "desc": "6 marcadores • tamanho médio",
+     "price": 6,
+     "img": "s-checklists.jpg"
+    },
+    {
+     "id": "S03",
+     "nome": "Checklist Grande",
+     "grupo": "Organização e rotina",
+     "desc": "8 marcadores deslizantes",
+     "price": 8,
+     "img": "s-checklists.jpg"
+    },
+    {
+     "id": "S04",
+     "nome": "Capa para Lápis",
+     "grupo": "Organização e rotina",
+     "desc": "Peças móveis para explorar com as mãos",
+     "price": 5,
+     "img": "s-capa-lapis.jpg"
+    },
+    {
+     "id": "S05",
+     "nome": "Cubo Infinito",
+     "grupo": "Fidgets e articulados",
+     "desc": "Dobras contínuas em uma peça articulada",
+     "price": 10,
+     "img": "s-cubo-infinito.jpg",
+     "cores": [
+      "Verde Neon",
+      "Laranja",
+      "Azul",
+      "Rosa Púrpura",
+      "Verde Tiffany",
+      "Dourado V-silk",
+      "Inox V-silk"
+     ]
+    },
+    {
+     "id": "S06",
+     "nome": "Cubo Origami",
+     "grupo": "Fidgets e articulados",
+     "desc": "Transforme o cubo em diferentes formas",
+     "price": 15,
+     "img": "s-cubo-origami.jpg",
+     "flag": "Favorito"
+    },
+    {
+     "id": "S07",
+     "nome": "Chaveiro Flexi Rex",
+     "grupo": "Fidgets e articulados",
+     "desc": "Dinossauro articulado em chaveiro",
+     "price": 5,
+     "img": "s-flexi-rex.jpg",
+     "cores": [
+      "Verde Neon",
+      "Laranja",
+      "Azul",
+      "Rosa Púrpura",
+      "Verde Tiffany",
+      "Dourado V-silk",
+      "Inox V-silk"
+     ]
+    },
+    {
+     "id": "S08",
+     "nome": "Varinha de Polvo",
+     "grupo": "Peças especiais",
+     "desc": "Polvo articulado e estrela na varinha",
+     "price": 20,
+     "img": "s-varinha-polvo.jpg"
+    },
+    {
+     "id": "S09",
+     "nome": "Dragão Flexível",
+     "grupo": "Peças especiais",
+     "desc": "Estilo cristal, corpo articulado",
+     "price": 25,
+     "img": "s-dragao.jpg",
+     "flag": "Destaque"
+    },
+    {
+     "id": "S10",
+     "nome": "Dinossauro articulado",
+     "grupo": "Fidgets e articulados",
+     "desc": "T-Rex flexível em filamento furta-cor",
+     "price": 12,
+     "img": "p-dino-articulado.jpg",
+     "flag": "Novidade",
+     "cores": [
+      "Verde Neon",
+      "Laranja",
+      "Azul",
+      "Rosa Púrpura",
+      "Verde Tiffany",
+      "Dourado V-silk",
+      "Inox V-silk"
+     ]
+    },
+    {
+     "id": "S11",
+     "nome": "Lagartixa articulada",
+     "grupo": "Fidgets e articulados",
+     "desc": "Corpo flexível, cabe na mão",
+     "price": 8,
+     "img": "p-lagartixa.jpg",
+     "cores": [
+      "Verde Neon",
+      "Laranja",
+      "Azul",
+      "Rosa Púrpura",
+      "Verde Tiffany",
+      "Dourado V-silk",
+      "Inox V-silk"
+     ]
+    },
+    {
+     "id": "S12",
+     "nome": "Estrela fidget",
+     "grupo": "Fidgets e articulados",
+     "desc": "Gira e se transforma em espiral",
+     "price": 15,
+     "img": "p-estrela-fidget.jpg",
+     "cores": [
+      "Verde Neon",
+      "Laranja",
+      "Azul",
+      "Rosa Púrpura",
+      "Verde Tiffany",
+      "Dourado V-silk",
+      "Inox V-silk"
+     ]
+    },
+    {
+     "id": "S13",
+     "nome": "Engrenagem fidget",
+     "grupo": "Fidgets e articulados",
+     "desc": "Engrenagens que giram juntas",
+     "price": 18,
+     "img": "p-engrenagem-fidget.jpg",
+     "cores": [
+      "Verde Neon",
+      "Laranja",
+      "Azul",
+      "Rosa Púrpura",
+      "Verde Tiffany",
+      "Dourado V-silk",
+      "Inox V-silk"
+     ]
+    },
+    {
+     "id": "S14",
+     "nome": "Fidget espiral e bola",
+     "grupo": "Fidgets e articulados",
+     "desc": "Peças que giram e torcem • preço por unidade",
+     "price": 15,
+     "img": "p-fidget-espiral.jpg",
+     "cores": [
+      "Verde Neon",
+      "Laranja",
+      "Azul",
+      "Rosa Púrpura",
+      "Verde Tiffany",
+      "Dourado V-silk",
+      "Inox V-silk"
+     ]
+    }
+   ]
+  }
+ },
+ "paleta": {
+  "Branco Off White": "#F2EFE6",
+  "Branco Dental": "#FBFBF8",
+  "Preto Velvet": "#1B1B1B",
+  "Cinza Claro": "#BFC1C2",
+  "Grafite": "#4A4D50",
+  "Vermelho Velvet": "#B3122A",
+  "Verde Velvet": "#2E7D46",
+  "Verde Oliva": "#5E6B3A",
+  "Azul": "#1F5FBF",
+  "Roxo": "#6A3D9A",
+  "Rosa": "#F4A6C0",
+  "Rosa Púrpura": "#C2185B",
+  "Laranja": "#F07A1A",
+  "Bege Caucasiano": "#E8CDB0",
+  "Verde Tiffany": "#6CCFC0",
+  "Dourado V-silk": "linear-gradient(135deg,#F6D77E,#B8892B)",
+  "Pérola V-silk": "linear-gradient(135deg,#FFFDF7,#D9D0BE)",
+  "Inox V-silk": "linear-gradient(135deg,#EEF1F4,#8E959C)",
+  "Vermelho V-silk": "linear-gradient(135deg,#F0435A,#8E0A1E)",
+  "Verde Neon": "#59D93A",
+  "Mármore": "radial-gradient(circle at 30% 30%,#8a8a8a 0 1px,transparent 1.5px) 0 0/6px 6px,#ECEAE5"
+ },
+ "faixa": [
+  "Coleção Natal 2026",
+  "Textura de tricô",
+  "Lembrancinhas para a família",
+  "Decoração natalina",
+  "Sensoriais e fidgets",
+  "Peça pelo WhatsApp"
+ ],
+ "banners": [
+  {
+   "imagem": "natal-banner.jpg",
+   "chamada": "Encomendas abertas",
+   "destaque": "Coleção",
+   "titulo": "Natal 2026",
+   "texto": "Papai Noel, pinguim, boneco de neve e presépio com textura de tricô, além de peças decorativas para a sua mesa de Natal. Tudo impresso em 3D pela BWI.",
+   "botao": "Ver catálogo de Natal",
+   "botaoCatalogo": "natal"
+  }
+ ]
+}
